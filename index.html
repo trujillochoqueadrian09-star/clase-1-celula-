@@ -1,0 +1,2653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biología Celular — Bioquímica y Farmacia</title>
+<style>
+  :root{
+    --crema:#faf7f2;
+    --crema-2:#f3ede3;
+    --salvia:#6b8f71;
+    --salvia-osc:#4f6f56;
+    --salvia-claro:#e3ece2;
+    --terracota:#c17c5b;
+    --terracota-osc:#a2603f;
+    --terracota-claro:#f4e6dd;
+    --ambar:#d9a441;
+    --ambar-osc:#b5822a;
+    --ambar-claro:#f8eed7;
+    --texto:#2e2a26;
+    --texto-suave:#5c554d;
+    --borde:#e4dccf;
+    --blanco:#fffdf9;
+    --sombra:0 2px 10px rgba(46,42,38,.07), 0 8px 28px rgba(46,42,38,.06);
+    --radio:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--crema);
+    color:var(--texto);
+    line-height:1.65;
+    font-size:16.5px;
+  }
+  h1,h2,h3,h4{line-height:1.25;font-weight:700;letter-spacing:-.01em}
+  h2{font-size:1.9rem;margin-bottom:.4rem}
+  h3{font-size:1.25rem}
+  p{margin-bottom:.8rem}
+  a{color:var(--salvia-osc)}
+  :focus-visible{outline:3px solid var(--ambar);outline-offset:2px;border-radius:6px}
+
+  /* ===== NAV ===== */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(250,247,242,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--borde);
+  }
+  .nav-inner{
+    max-width:1180px;margin:0 auto;padding:.65rem 1.25rem;
+    display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+  }
+  .nav-logo{
+    display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.02rem;
+    color:var(--texto);text-decoration:none;white-space:nowrap;
+  }
+  .nav-logo svg{flex:none}
+  .nav-links{display:flex;gap:.15rem;flex-wrap:wrap;margin-left:auto}
+  .nav-links a{
+    text-decoration:none;color:var(--texto-suave);font-size:.86rem;font-weight:600;
+    padding:.4rem .7rem;border-radius:999px;transition:background .2s,color .2s;
+  }
+  .nav-links a:hover{background:var(--salvia-claro);color:var(--salvia-osc)}
+
+  main{max-width:1180px;margin:0 auto;padding:0 1.25rem 4rem}
+  section{padding-top:5.2rem;margin-top:-3.4rem}
+  .seccion-cab{
+    display:flex;align-items:center;gap:.9rem;margin-bottom:1.6rem;flex-wrap:wrap;
+  }
+  .seccion-num{
+    flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+    background:var(--salvia);color:#fff;font-weight:800;font-size:1.15rem;
+    box-shadow:var(--sombra);
+  }
+  .seccion-sub{color:var(--texto-suave);max-width:760px;margin-bottom:1.6rem}
+
+  /* ===== HERO ===== */
+  .hero{
+    margin-top:4.6rem;border-radius:24px;padding:3.2rem 2.6rem 2.8rem;
+    background:linear-gradient(135deg,#f4efe6 0%,#eef2ea 55%,#f6efe4 100%);
+    border:1px solid var(--borde);box-shadow:var(--sombra);
+    position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;
+    border-radius:50%;background:radial-gradient(circle,rgba(107,143,113,.18),transparent 70%);
+  }
+  .hero-etiqueta{
+    display:inline-block;background:var(--salvia);color:#fff;font-size:.78rem;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;padding:.35rem .85rem;border-radius:999px;
+    margin-bottom:1.1rem;
+  }
+  .hero h1{font-size:2.6rem;max-width:20ch;margin-bottom:.8rem}
+  .hero h1 span{color:var(--terracota)}
+  .hero p{max-width:62ch;color:var(--texto-suave);font-size:1.08rem}
+  .hero-stats{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.6rem}
+  .hero-stat{
+    background:var(--blanco);border:1px solid var(--borde);border-radius:14px;
+    padding:.8rem 1.2rem;box-shadow:var(--sombra);min-width:150px;
+  }
+  .hero-stat b{display:block;font-size:1.35rem;color:var(--salvia-osc)}
+  .hero-stat span{font-size:.82rem;color:var(--texto-suave)}
+
+  /* ===== TARJETAS ===== */
+  .grid{display:grid;gap:1.1rem}
+  .grid-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .grid-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .grid-5{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+  .card{
+    background:var(--blanco);border:1px solid var(--borde);border-radius:var(--radio);
+    padding:1.3rem 1.35rem;box-shadow:var(--sombra);
+    transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(46,42,38,.11)}
+  .card .icono{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    margin-bottom:.8rem;background:var(--salvia-claro);
+  }
+  .card h3{margin-bottom:.4rem;font-size:1.05rem}
+  .card p{font-size:.92rem;color:var(--texto-suave);margin-bottom:0}
+  .subtitulo-seccion{
+    font-size:1.35rem;margin:2.4rem 0 1rem;display:flex;align-items:center;gap:.6rem;
+  }
+  .subtitulo-seccion::before{
+    content:"";width:26px;height:4px;border-radius:2px;background:var(--terracota);flex:none;
+  }
+
+  /* ===== JERARQUÍA ===== */
+  .jerarquia-wrap{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:1.6rem;align-items:start}
+  @media (max-width:900px){.jerarquia-wrap{grid-template-columns:1fr}}
+  .nivel{
+    display:flex;align-items:center;gap:.9rem;background:var(--blanco);
+    border:1px solid var(--borde);border-left:5px solid var(--salvia);
+    border-radius:12px;padding:.7rem 1rem;margin-bottom:.55rem;cursor:pointer;
+    transition:transform .2s,box-shadow .2s,border-color .2s;width:100%;text-align:left;
+    font:inherit;color:inherit;
+  }
+  .nivel:hover{transform:translateX(6px);box-shadow:var(--sombra)}
+  .nivel.active{border-left-color:var(--terracota);background:var(--terracota-claro);box-shadow:var(--sombra)}
+  .nivel .n-ico{
+    flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+    background:var(--salvia-claro);font-size:1.1rem;
+  }
+  .nivel .n-nombre{font-weight:700;font-size:.98rem}
+  .nivel .n-mini{font-size:.8rem;color:var(--texto-suave)}
+  .nivel-flecha{text-align:center;color:var(--salvia);font-size:.9rem;margin:-.35rem 0 .2rem;opacity:.7}
+  .panel-detalle{
+    background:var(--blanco);border:1px solid var(--borde);border-radius:var(--radio);
+    padding:1.5rem 1.6rem;box-shadow:var(--sombra);min-height:220px;position:sticky;top:5.4rem;
+  }
+  .panel-detalle h3{color:var(--salvia-osc);margin-bottom:.5rem}
+  .panel-detalle .farmacia-tag{
+    margin-top:1rem;background:var(--ambar-claro);border:1px solid #ecd9ac;
+    border-radius:12px;padding:.85rem 1rem;font-size:.9rem;
+  }
+  .panel-detalle .farmacia-tag b{color:var(--ambar-osc)}
+
+  .postulados{list-style:none;counter-reset:post}
+  .postulados li{
+    counter-increment:post;position:relative;padding:.9rem 1rem .9rem 3.4rem;
+    background:var(--blanco);border:1px solid var(--borde);border-radius:12px;margin-bottom:.6rem;
+    font-size:.95rem;
+  }
+  .postulados li::before{
+    content:counter(post);position:absolute;left:.9rem;top:.75rem;width:32px;height:32px;
+    border-radius:50%;background:var(--terracota);color:#fff;display:grid;place-items:center;
+    font-weight:800;font-size:.95rem;
+  }
+
+  /* ===== COMPARADOR VS ===== */
+  .vs-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
+  .vs-tab{
+    border:1px solid var(--borde);background:var(--blanco);border-radius:999px;
+    padding:.45rem 1rem;font:inherit;font-size:.88rem;font-weight:600;color:var(--texto-suave);
+    cursor:pointer;transition:all .2s;
+  }
+  .vs-tab:hover{border-color:var(--salvia);color:var(--salvia-osc)}
+  .vs-tab.active{background:var(--salvia);border-color:var(--salvia);color:#fff}
+  .vs-paneles{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+  @media (max-width:760px){.vs-paneles{grid-template-columns:1fr}}
+  .vs-panel{
+    border-radius:var(--radio);padding:1.4rem 1.5rem;border:1px solid var(--borde);
+    background:var(--blanco);box-shadow:var(--sombra);transition:box-shadow .3s,border-color .3s;
+  }
+  .vs-panel.proc{border-top:6px solid var(--terracota)}
+  .vs-panel.euc{border-top:6px solid var(--salvia)}
+  .vs-panel.resaltado{border-color:var(--ambar);box-shadow:0 0 0 3px var(--ambar-claro),var(--sombra)}
+  .vs-panel h3{display:flex;align-items:center;gap:.5rem;margin-bottom:.2rem}
+  .vs-panel .vs-dato{
+    margin-top:.9rem;padding:.9rem 1rem;border-radius:12px;font-size:.93rem;
+    background:var(--crema-2);border:1px dashed var(--borde);min-height:76px;
+    transition:background .3s;
+  }
+  .vs-panel.resaltado .vs-dato{background:var(--ambar-claro);border-color:var(--ambar)}
+  .vs-dato .vs-dato-tit{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--texto-suave);display:block;margin-bottom:.25rem}
+
+  table{width:100%;border-collapse:collapse;background:var(--blanco);border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);font-size:.92rem}
+  th,td{padding:.75rem 1rem;text-align:left;border-bottom:1px solid var(--borde);vertical-align:top}
+  th{background:var(--salvia);color:#fff;font-size:.85rem;letter-spacing:.03em}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:var(--crema-2)}
+  td:first-child{font-weight:700;color:var(--texto);white-space:nowrap}
+  .tabla-scroll{overflow-x:auto;border-radius:var(--radio)}
+
+  .caja-destacada{
+    border-radius:var(--radio);padding:1.4rem 1.6rem;margin-top:1.4rem;
+    background:var(--ambar-claro);border:1px solid #ecd9ac;box-shadow:var(--sombra);
+  }
+  .caja-destacada h3{color:var(--ambar-osc);margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+  .caja-destacada p{font-size:.95rem;margin-bottom:.5rem}
+  .caja-destacada ul{margin:.4rem 0 .2rem 1.2rem;font-size:.93rem}
+  .caja-destacada li{margin-bottom:.3rem}
+
+  /* ===== EXPLORADOR DE CÉLULA ===== */
+  .explorador{display:grid;grid-template-columns:minmax(320px,1.15fr) minmax(300px,.85fr);gap:1.4rem;align-items:start}
+  @media (max-width:960px){.explorador{grid-template-columns:1fr}}
+  .svg-marco{
+    background:var(--blanco);border:1px solid var(--borde);border-radius:var(--radio);
+    box-shadow:var(--sombra);padding:1rem;
+  }
+  .svg-marco svg{width:100%;height:auto;display:block}
+  .leyenda{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
+  .leyenda button{
+    display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--borde);
+    background:var(--crema);border-radius:999px;padding:.3rem .75rem;font:inherit;
+    font-size:.78rem;font-weight:600;color:var(--texto-suave);cursor:pointer;transition:all .2s;
+  }
+  .leyenda button:hover{border-color:var(--salvia);color:var(--salvia-osc);background:var(--salvia-claro)}
+  .leyenda button.active{background:var(--salvia);border-color:var(--salvia);color:#fff}
+  .leyenda .punto{width:11px;height:11px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15)}
+
+  [data-organelo]{cursor:pointer;transition:opacity .2s,filter .2s}
+  [data-organelo]:hover{opacity:.82;filter:brightness(1.06)}
+  [data-organelo].active{filter:drop-shadow(0 0 6px rgba(217,164,65,.9))}
+  [data-organelo]:focus-visible{outline:none;filter:drop-shadow(0 0 8px rgba(217,164,65,1))}
+
+  .panel-org{
+    background:var(--blanco);border:1px solid var(--borde);border-radius:var(--radio);
+    box-shadow:var(--sombra);padding:1.5rem 1.6rem;position:sticky;top:5.4rem;min-height:420px;
+  }
+  .panel-org .placeholder{
+    text-align:center;color:var(--texto-suave);padding:3rem 1rem;font-size:.98rem;
+  }
+  .panel-org .placeholder .grande{font-size:2.6rem;display:block;margin-bottom:.8rem}
+  .panel-org h3{font-size:1.35rem;margin-bottom:.15rem}
+  .panel-org .sub{font-size:.82rem;color:var(--texto-suave);text-transform:uppercase;letter-spacing:.07em;font-weight:700;margin-bottom:1rem}
+  .bloque{border-left:4px solid var(--salvia);background:var(--crema);border-radius:0 12px 12px 0;padding:.75rem 1rem;margin-bottom:.8rem}
+  .bloque h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--salvia-osc);margin-bottom:.25rem}
+  .bloque p{font-size:.92rem;margin-bottom:0;color:var(--texto)}
+  .bloque.farm{border-left-color:var(--ambar);background:var(--ambar-claro)}
+  .bloque.farm h4{color:var(--ambar-osc)}
+  .bloque.med{border-left-color:var(--terracota);background:var(--terracota-claro)}
+  .bloque.med h4{color:var(--terracota-osc)}
+  .bloque.med ul{margin:.3rem 0 0 1.1rem;font-size:.9rem}
+  .bloque.med li{margin-bottom:.35rem}
+
+  /* ===== SIMULACIONES EN CANVAS ===== */
+  .sim-bloque{border-left:4px solid var(--terracota);background:var(--crema);border-radius:0 12px 12px 0;padding:.75rem 1rem;margin-bottom:.8rem}
+  .sim-bloque h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--terracota-osc);margin-bottom:.5rem}
+  .sim-canvas{width:100%;height:200px;display:block;background:var(--blanco);border:1px solid var(--borde);border-radius:12px}
+  .sim-modos{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.55rem}
+  .sim-btn{border:1px solid var(--borde);background:var(--blanco);border-radius:999px;padding:.3rem .8rem;font:inherit;font-size:.78rem;font-weight:600;color:var(--texto-suave);cursor:pointer;transition:all .2s}
+  .sim-btn:hover{border-color:var(--salvia);color:var(--salvia-osc)}
+  .sim-btn.active{background:var(--salvia);border-color:var(--salvia);color:#fff}
+
+  /* ===== ANIMACIONES ===== */
+  @keyframes pulso{0%,100%{opacity:1}50%{opacity:.55}}
+  .pulso{animation:pulso 2.6s ease-in-out infinite}
+  @keyframes flotar{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .flotar{animation:flotar 5s ease-in-out infinite}
+  @keyframes aparecer{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .aparecer{animation:aparecer .35s ease both}
+
+  /* ===== RESUMEN ===== */
+  .resumen-grid{counter-reset:res}
+  .resumen-card{position:relative;padding-left:4rem}
+  .resumen-card::before{
+    counter-increment:res;content:counter(res);position:absolute;left:1.2rem;top:1.15rem;
+    width:38px;height:38px;border-radius:12px;background:var(--salvia);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:1.1rem;
+  }
+  .cierre{
+    margin-top:2.4rem;text-align:center;padding:2.4rem 1.6rem;border-radius:24px;
+    background:linear-gradient(135deg,#eef2ea,#f6efe4);border:1px solid var(--borde);
+  }
+  .cierre p{font-size:1.15rem;max-width:60ch;margin:0 auto;color:var(--texto)}
+  .cierre .firma{margin-top:1rem;font-size:.85rem;color:var(--texto-suave)}
+  footer{
+    text-align:center;color:var(--texto-suave);font-size:.82rem;padding:2rem 1rem 3rem;
+  }
+</style>
+<base target="_blank">
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#inicio">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <circle cx="13" cy="13" r="11" fill="none" stroke="#6b8f71" stroke-width="2.4"/>
+        <circle cx="13" cy="13" r="4.2" fill="#c17c5b"/>
+        <circle cx="13" cy="13" r="1.6" fill="#faf7f2"/>
+      </svg>
+      BioCélula
+    </a>
+    <div class="nav-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#jerarquia">Jerarquía</a>
+      <a href="#vs">VS Procariota–Eucariota</a>
+      <a href="#animal">Célula Animal</a>
+      <a href="#procariota">Célula Procariota</a>
+      <a href="#vegetal">Célula Vegetal</a>
+      <a href="#resumen">Resumen</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<!-- ============================================================
+     SECCIÓN 1 · INICIO
+============================================================ -->
+<section id="inicio">
+  <div class="hero">
+    <span class="hero-etiqueta">Biología Celular · Primer año</span>
+    <h1>Biología Celular — <span>Bioquímica y Farmacia</span></h1>
+    <p>La célula es la unidad básica de la vida: la estructura más pequeña capaz de realizar por sí misma
+    las funciones esenciales de todo ser vivo. Entenderla es entender dónde actúan los fármacos,
+    cómo se origina la enfermedad y qué medimos en el laboratorio clínico.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>~37 billones</b><span>de células en el cuerpo humano</span></div>
+      <div class="hero-stat"><b>2 tipos</b><span>de organización celular: procariota y eucariota</span></div>
+      <div class="hero-stat"><b>1 escenario</b><span>donde ocurre la acción de casi todo medicamento</span></div>
+    </div>
+  </div>
+
+  <h2 class="subtitulo-seccion">¿Qué es la Biología?</h2>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>Una definición sólida</h3>
+      <p>La <b>Biología</b> (del griego <i>bios</i>, vida, y <i>logos</i>, estudio) es la ciencia que estudia
+      la vida en todos sus niveles: la <b>estructura</b>, la <b>función</b>, el <b>crecimiento</b>, el <b>origen</b>,
+      la <b>evolución</b> y la <b>distribución</b> de los seres vivos. Va desde la molécula más pequeña
+      hasta los ecosistemas completos, pero su punto de encuentro —donde la química se convierte en vida—
+      es la <b>célula</b>.</p>
+    </div>
+    <div class="card">
+      <h3>Ramas que te acompañarán toda la carrera</h3>
+      <p><b>Biología celular:</b> estudia la estructura y función de la célula.<br>
+      <b>Biología molecular:</b> estudia el ADN, el ARN y las proteínas.<br>
+      <b>Microbiología:</b> estudia bacterias, virus, hongos y parásitos (¡y los antimicrobianos!).<br>
+      <b>Genética:</b> estudia la herencia y las mutaciones que causan enfermedad.</p>
+    </div>
+  </div>
+
+  <h2 class="subtitulo-seccion">¿Por qué estudias Biología en Bioquímica y Farmacia?</h2>
+  <p class="seccion-sub">No es una materia de relleno: es el cimiento. Los fármacos actúan a nivel molecular y celular;
+  las enfermedades son, en el fondo, alteraciones celulares; y el metabolismo, las enzimas, los receptores
+  y las membranas son el escenario terapéutico sobre el que trabajarás toda tu vida profesional.</p>
+  <div class="grid grid-5">
+    <div class="card">
+      <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4f6f56" stroke-width="2" stroke-linecap="round"><path d="M9 3h6M10 3v5l-5 9a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 17l-5-9V3"/></svg></div>
+      <h3>Bioquímica</h3>
+      <p>Toda reacción metabólica (glucólisis, ciclo de Krebs, síntesis de proteínas) ocurre dentro de organelos concretos. Sin célula no hay metabolismo que estudiar.</p>
+    </div>
+    <div class="card">
+      <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4f6f56" stroke-width="2" stroke-linecap="round"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M8.5 8.5l7 7"/></svg></div>
+      <h3>Farmacología</h3>
+      <p>Los fármacos son moléculas que se unen a dianas celulares: receptores de membrana, enzimas, canales iónicos, ribosomas bacterianos. Conocer la célula es conocer la diana.</p>
+    </div>
+    <div class="card">
+      <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4f6f56" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12h6M12 9v6"/></svg></div>
+      <h3>Toxicología</h3>
+      <p>Los tóxicos dañan organelos específicos: el paracetamol en exceso lesiona mitocondrias hepáticas; algunos antibióticos dañan el riñón. La toxicidad es daño celular medible.</p>
+    </div>
+    <div class="card">
+      <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4f6f56" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/><circle cx="10" cy="10" r="2"/></svg></div>
+      <h3>Microbiología</h3>
+      <p>Las bacterias son células procariotas. Entender sus diferencias con nuestras células explica por qué los antibióticos las matan sin matarnos a nosotros.</p>
+    </div>
+    <div class="card">
+      <div class="icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4f6f56" stroke-width="2" stroke-linecap="round"><path d="M6 3v6a6 6 0 0 0 12 0V3"/><path d="M6 3h4M14 3h4M12 15v6"/></svg></div>
+      <h3>Análisis Clínico</h3>
+      <p>Un hemograma, una citología o un cultivo son, en esencia, observar células: contarlas, medirlas y detectar cuándo se desvían de lo normal.</p>
+    </div>
+  </div>
+
+  <h2 class="subtitulo-seccion">Biología y el laboratorio clínico</h2>
+  <p class="seccion-sub">Casi todo análisis de muestras se basa en el mismo principio: conocer cómo es la célula
+  <b>normal</b> para reconocer la célula <b>alterada</b>.</p>
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>Citología e histopatología</h3>
+      <p>En un Papanicolaou o una biopsia se examina la forma, el tamaño y el núcleo de las células.
+      Una célula cancerosa muestra un núcleo grande e irregular y relación núcleo/citoplasma alterada:
+      el diagnóstico nace de comparar con la célula sana.</p>
+    </div>
+    <div class="card">
+      <h3>Hemograma</h3>
+      <p>Cuenta y describe las células sanguíneas: eritrocitos (sin núcleo, llenos de hemoglobina),
+      leucocitos (defensa) y plaquetas. Anemias, infecciones y leucemias se sospechan por cambios
+      en el número y la morfología de estas células.</p>
+    </div>
+    <div class="card">
+      <h3>Cultivo bacteriano y antibiograma</h3>
+      <p>Se siembra la muestra para hacer crecer las bacterias (células procariotas), se identifican
+      y se prueba qué antibióticos las inhiben. Elegir el antibiótico correcto es aplicar farmacología
+      sobre biología celular bacteriana.</p>
+    </div>
+    <div class="card">
+      <h3>Diagnóstico molecular (PCR)</h3>
+      <p>La PCR amplifica fragmentos de ADN o ARN de un patógeno o de un gen humano mutado.
+      Es biología molecular convertida en herramienta diagnóstica: detectar la molécula es detectar la enfermedad.</p>
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     SECCIÓN 2 · JERARQUÍA / NIVELES DE ORGANIZACIÓN
+============================================================ -->
+<section id="jerarquia">
+  <div class="seccion-cab">
+    <div class="seccion-num">2</div>
+    <div>
+      <h2>Niveles de organización biológica</h2>
+      <p class="seccion-sub" style="margin-bottom:0">La vida se organiza en niveles crecientes de complejidad.
+      Haz clic en cada nivel para ver su descripción y su relevancia para la farmacia.</p>
+    </div>
+  </div>
+
+  <div class="jerarquia-wrap">
+    <div id="listaNiveles" role="list" aria-label="Niveles de organización biológica">
+      <button class="nivel" data-nivel="atomos" role="listitem">
+        <span class="n-ico">⚛️</span>
+        <span><span class="n-nombre">Átomos y moléculas</span><br><span class="n-mini">C, H, O, N · agua, glucosa, fármacos</span></span>
+      </button>
+      <div class="nivel-flecha">▲</div>
+      <button class="nivel" data-nivel="organelos" role="listitem">
+        <span class="n-ico">🧬</span>
+        <span><span class="n-nombre">Organelos</span><br><span class="n-mini">mitocondria, núcleo, ribosomas…</span></span>
+      </button>
+      <div class="nivel-flecha">▲</div>
+      <button class="nivel" data-nivel="celula" role="listitem">
+        <span class="n-ico">🔬</span>
+        <span><span class="n-nombre">Célula</span><br><span class="n-mini">la unidad básica de la vida</span></span>
+      </button>
+      <div class="nivel-flecha">▲</div>
+      <button class="nivel" data-nivel="tejidos" role="listitem">
+        <span class="n-ico">🧫</span>
+        <span><span class="n-nombre">Tejidos</span><br><span class="n-mini">epitelial, conectivo, muscular, nervioso</span></span>
+      </button>
+      <div class="nivel-flecha">▲</div>
+      <button class="nivel" data-nivel="organos" role="listitem">
+        <span class="n-ico">🫀</span>
+        <span><span class="n-nombre">Órganos</span><br><span class="n-mini">hígado, corazón, riñón…</span></span>
+      </button>
+      <div class="nivel-flecha">▲</div>
+      <button class="nivel" data-nivel="sistemas" role="listitem">
+        <span class="n-ico">🩺</span>
+        <span><span class="n-nombre">Sistemas y aparatos</span><br><span class="n-mini">digestivo, circulatorio, nervioso…</span></span>
+      </button>
+      <div class="nivel-flecha">▲</div>
+      <button class="nivel" data-nivel="organismo" role="listitem">
+        <span class="n-ico">🧍</span>
+        <span><span class="n-nombre">Organismo</span><br><span class="n-mini">un ser vivo completo</span></span>
+      </button>
+      <div class="nivel-flecha">▲</div>
+      <button class="nivel" data-nivel="poblacion" role="listitem">
+        <span class="n-ico">👥</span>
+        <span><span class="n-nombre">Población → Ecosistema → Biosfera</span><br><span class="n-mini">la vida en conjunto</span></span>
+      </button>
+    </div>
+
+    <div class="panel-detalle" id="panelNivel" aria-live="polite">
+      <h3>Explora los niveles</h3>
+      <p>Haz clic en cualquier nivel de la izquierda para ver qué estudia y por qué te importa
+      como futuro bioquímico/a o farmacéutico/a.</p>
+      <p style="font-size:.9rem;color:var(--texto-suave)">💡 Pista: casi todo lo que medimos, fabricamos
+      o recetamos en farmacia ocurre entre el nivel molecular y el nivel celular.</p>
+    </div>
+  </div>
+
+  <h2 class="subtitulo-seccion">Los 4 tejidos básicos</h2>
+  <div class="grid grid-3">
+    <div class="card">
+      <h3>Tejido epitelial</h3>
+      <p>Reviste superficies y cavidades (piel, mucosas, glándulas). Protege, absorbe y secreta.
+      La barrera intestinal que absorbe los fármacos orales es epitelio.</p>
+    </div>
+    <div class="card">
+      <h3>Tejido conectivo</h3>
+      <p>Sostiene y conecta: hueso, cartílago, grasa y sangre. La sangre es un tejido conectivo líquido…
+      ¡y la muestra más analizada del laboratorio clínico!</p>
+    </div>
+    <div class="card">
+      <h3>Tejido muscular</h3>
+      <p>Genera movimiento: esquelético (voluntario), cardíaco y liso (involuntarios).
+      Muchos fármacos actúan sobre el músculo liso de vasos y bronquios.</p>
+    </div>
+    <div class="card">
+      <h3>Tejido nervioso</h3>
+      <p>Neuronas y células gliales que transmiten señales eléctricas y químicas.
+      Los psicofármacos y anestésicos actúan sobre sus receptores y canales.</p>
+    </div>
+  </div>
+
+  <h2 class="subtitulo-seccion">Teoría celular: los 5 postulados</h2>
+  <ol class="postulados">
+    <li><b>Todos los seres vivos están formados por una o más células.</b> No existe vida sin organización celular.</li>
+    <li><b>La célula es la unidad estructural y funcional de la vida:</b> es la estructura más pequeña capaz de realizar las funciones vitales por sí misma.</li>
+    <li><b>Toda célula procede de otra célula preexistente</b> (<i>omnis cellula e cellula</i>, Virchow). La vida se transmite por división celular.</li>
+    <li><b>La célula contiene la información hereditaria</b> (el ADN), que se transmite de célula madre a célula hija.</li>
+    <li><b>Todas las células comparten una composición química y procesos metabólicos fundamentales similares,</b> reflejo de un origen común de la vida.</li>
+  </ol>
+</section>
+<!-- ============================================================
+     SECCIÓN 3 · PROCARIOTA VS EUCARIOTA
+============================================================ -->
+<section id="vs">
+  <div class="seccion-cab">
+    <div class="seccion-num">3</div>
+    <div>
+      <h2>Procariota vs Eucariota: el gran duelo</h2>
+      <p class="seccion-sub" style="margin-bottom:0">Toda la vida celular se organiza de dos maneras.
+      Elige una característica y compara cómo se resuelve en cada tipo de célula.</p>
+    </div>
+  </div>
+
+  <div class="vs-tabs" id="vsTabs" role="tablist" aria-label="Características comparadas">
+    <button class="vs-tab active" data-caract="tamano" role="tab" aria-selected="true">Tamaño</button>
+    <button class="vs-tab" data-caract="nucleo" role="tab" aria-selected="false">Núcleo</button>
+    <button class="vs-tab" data-caract="organelos" role="tab" aria-selected="false">Organelos membranosos</button>
+    <button class="vs-tab" data-caract="adn" role="tab" aria-selected="false">ADN</button>
+    <button class="vs-tab" data-caract="ribosomas" role="tab" aria-selected="false">Ribosomas</button>
+    <button class="vs-tab" data-caract="pared" role="tab" aria-selected="false">Pared celular</button>
+    <button class="vs-tab" data-caract="reproduccion" role="tab" aria-selected="false">Reproducción</button>
+    <button class="vs-tab" data-caract="ejemplos" role="tab" aria-selected="false">Ejemplos</button>
+  </div>
+
+  <div class="vs-paneles">
+    <div class="vs-panel proc resaltado" id="panelProc">
+      <h3>🦠 Célula procariota</h3>
+      <p style="font-size:.85rem;color:var(--texto-suave)">Bacterias y arqueas · <i>pro</i> = antes, <i>karyon</i> = núcleo: "antes del núcleo"</p>
+      <div class="vs-dato" id="datoProc" aria-live="polite"></div>
+    </div>
+    <div class="vs-panel euc resaltado" id="panelEuc">
+      <h3>🧫 Célula eucariota</h3>
+      <p style="font-size:.85rem;color:var(--texto-suave)">Animales, plantas, hongos y protistas · <i>eu</i> = verdadero: "núcleo verdadero"</p>
+      <div class="vs-dato" id="datoEuc" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <h2 class="subtitulo-seccion">Tabla comparativa completa</h2>
+  <div class="tabla-scroll">
+    <table>
+      <thead>
+        <tr><th>Característica</th><th>Procariota</th><th>Eucariota</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Tamaño típico</td><td>1–10 µm</td><td>10–100 µm</td></tr>
+        <tr><td>Núcleo</td><td>Sin núcleo definido; el ADN está en el nucleoide</td><td>Núcleo verdadero rodeado por doble membrana (envoltura nuclear)</td></tr>
+        <tr><td>Organelos membranosos</td><td>Ausentes (sin mitocondrias, RER, Golgi…)</td><td>Presentes: mitocondria, RER, REL, Golgi, lisosomas…</td></tr>
+        <tr><td>ADN</td><td>Circular, único cromosoma, desnudo (sin histonas) + plásmidos</td><td>Lineal, varios cromosomas, asociado a histonas, dentro del núcleo</td></tr>
+        <tr><td>Ribosomas</td><td>70S (subunidades 50S + 30S)</td><td>80S (subunidades 60S + 40S) en el citosol</td></tr>
+        <tr><td>Pared celular</td><td>De peptidoglucano (bacterias)</td><td>Solo en plantas (celulosa) y hongos (quitina); ausente en animales</td></tr>
+        <tr><td>Reproducción</td><td>Fisión binaria (asexual, rápida)</td><td>Mitosis y meiosis; división más lenta y compleja</td></tr>
+        <tr><td>Citoesqueleto</td><td>Simple (proteínas similares a actina/tubulina)</td><td>Complejo: microtúbulos, filamentos de actina, filamentos intermedios</td></tr>
+        <tr><td>Organización</td><td>Siempre unicelular</td><td>Unicelular o pluricelular</td></tr>
+        <tr><td>Ejemplos</td><td><i>Escherichia coli</i>, <i>Staphylococcus aureus</i>, <i>Streptococcus pneumoniae</i></td><td>Células humanas, células vegetales, hongos (<i>Candida</i>), protozoos</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="caja-destacada">
+    <h3>💊 ¿Por qué importa en farmacia?</h3>
+    <p><b>La selectividad de los antibióticos se basa exactamente en estas diferencias.</b>
+    Un buen antibiótico ataca estructuras que la bacteria tiene y nosotros no:</p>
+    <ul>
+      <li><b>Ribosomas 70S vs 80S:</b> macrólidos, tetraciclinas y aminoglucósidos se unen preferentemente
+      al ribosoma bacteriano 70S, apenas al nuestro (80S).</li>
+      <li><b>Pared de peptidoglucano:</b> nuestras células no tienen pared celular, así que penicilinas y
+      cefalosporinas destruyen la pared bacteriana sin tocarnos.</li>
+      <li><b>ADN girasa bacteriana:</b> las fluoroquinolonas inhiben esta enzima, distinta de nuestras topoisomerasas.</li>
+      <li><b>Metabolismo del folato:</b> las bacterias fabrican su propio ácido fólico; nosotros lo tomamos
+      de la dieta. Sulfonamidas y trimetoprim bloquean esa fábrica bacteriana.</li>
+    </ul>
+    <p>A esto se le llama <b>toxicidad selectiva</b>: dañar al microbio, no al paciente.</p>
+  </div>
+</section>
+<!-- ============================================================
+     SECCIÓN 4 · CÉLULA EUCARIOTA ANIMAL
+============================================================ -->
+<section id="animal">
+  <div class="seccion-cab">
+    <div class="seccion-num">4</div>
+    <div>
+      <h2>Explora la célula eucariota animal</h2>
+      <p class="seccion-sub" style="margin-bottom:0">Haz clic en cualquier organelo (o en la leyenda de colores)
+      para descubrir qué es, qué hace, cómo lo hace y por qué te importará en la farmacia.</p>
+    </div>
+  </div>
+
+  <div class="explorador">
+    <div class="svg-marco">
+      <svg viewBox="0 0 820 620" role="img" aria-label="Diagrama interactivo de una célula animal">
+        <!-- Citoplasma / citosol -->
+        <g data-organelo="citoplasma" tabindex="0" role="button" aria-label="Citoplasma">
+          <ellipse cx="410" cy="310" rx="368" ry="268" fill="#f1ead9" stroke="none"/>
+        </g>
+
+        <!-- Citoesqueleto -->
+        <g data-organelo="citoesqueleto" tabindex="0" role="button" aria-label="Citoesqueleto" stroke="#b9c4ae" stroke-width="3" fill="none" opacity=".9">
+          <path d="M330 300 L120 120"/><path d="M330 300 L700 90"/>
+          <path d="M330 300 L760 330"/><path d="M330 300 L640 560"/>
+          <path d="M330 300 L250 570"/><path d="M330 300 L60 380"/>
+          <path d="M330 300 L410 60"/>
+        </g>
+
+        <!-- RER (retículo endoplásmico rugoso) -->
+        <g data-organelo="rer" tabindex="0" role="button" aria-label="Retículo endoplásmico rugoso">
+          <path d="M120 250 q40 -30 80 0 q40 30 80 0" fill="none" stroke="#d9a441" stroke-width="9" stroke-linecap="round"/>
+          <path d="M110 300 q45 -30 90 0 q45 30 90 0" fill="none" stroke="#d9a441" stroke-width="9" stroke-linecap="round"/>
+          <path d="M120 350 q40 -30 80 0 q40 30 80 0" fill="none" stroke="#d9a441" stroke-width="9" stroke-linecap="round"/>
+          <g fill="#8a6a20">
+            <circle cx="135" cy="243" r="4"/><circle cx="175" cy="243" r="4"/><circle cx="215" cy="257" r="4"/><circle cx="255" cy="243" r="4"/>
+            <circle cx="128" cy="293" r="4"/><circle cx="170" cy="293" r="4"/><circle cx="212" cy="307" r="4"/><circle cx="252" cy="293" r="4"/>
+            <circle cx="135" cy="343" r="4"/><circle cx="175" cy="343" r="4"/><circle cx="215" cy="357" r="4"/><circle cx="255" cy="343" r="4"/>
+          </g>
+        </g>
+
+        <!-- REL (retículo endoplásmico liso) -->
+        <g data-organelo="rel" tabindex="0" role="button" aria-label="Retículo endoplásmico liso" fill="none" stroke="#c17c5b" stroke-width="8" stroke-linecap="round">
+          <path d="M540 430 q30 -35 60 0 q30 35 60 0"/>
+          <path d="M545 475 q28 -32 56 0 q28 32 56 0"/>
+          <path d="M600 452 q25 -25 50 0"/>
+        </g>
+
+        <!-- Aparato de Golgi -->
+        <g data-organelo="golgi" tabindex="0" role="button" aria-label="Aparato de Golgi">
+          <path d="M520 150 q60 -28 120 0" fill="none" stroke="#6b8f71" stroke-width="9" stroke-linecap="round"/>
+          <path d="M528 172 q52 -24 104 0" fill="none" stroke="#6b8f71" stroke-width="9" stroke-linecap="round"/>
+          <path d="M536 194 q44 -20 88 0" fill="none" stroke="#6b8f71" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="512" cy="160" r="7" fill="#6b8f71"/><circle cx="648" cy="160" r="7" fill="#6b8f71"/>
+          <circle cx="500" cy="205" r="6" fill="#6b8f71"/><circle cx="660" cy="205" r="6" fill="#6b8f71"/>
+        </g>
+
+        <!-- Mitocondrias -->
+        <g data-organelo="mitocondria" tabindex="0" role="button" aria-label="Mitocondria" transform="rotate(18 640 300)">
+          <ellipse cx="640" cy="300" rx="58" ry="27" fill="#e8b04b" stroke="#b5822a" stroke-width="3"/>
+          <path d="M600 300 q10 -14 20 0 q10 14 20 0 q10 -14 20 0 q10 14 20 0" fill="none" stroke="#b5822a" stroke-width="3"/>
+        </g>
+        <g data-organelo="mitocondria" tabindex="0" role="button" aria-label="Mitocondria" transform="rotate(-14 470 490)">
+          <ellipse cx="470" cy="490" rx="55" ry="25" fill="#e8b04b" stroke="#b5822a" stroke-width="3"/>
+          <path d="M432 490 q9 -13 19 0 q9 13 19 0 q9 -13 19 0 q9 13 19 0" fill="none" stroke="#b5822a" stroke-width="3"/>
+        </g>
+        <g data-organelo="mitocondria" tabindex="0" role="button" aria-label="Mitocondria" transform="rotate(28 185 460)">
+          <ellipse cx="185" cy="460" rx="50" ry="24" fill="#e8b04b" stroke="#b5822a" stroke-width="3"/>
+          <path d="M150 460 q9 -12 17 0 q9 12 17 0 q9 -12 17 0 q9 12 17 0" fill="none" stroke="#b5822a" stroke-width="3"/>
+        </g>
+
+        <!-- Lisosoma -->
+        <g data-organelo="lisosoma" tabindex="0" role="button" aria-label="Lisosoma">
+          <circle cx="255" cy="165" r="24" fill="#c17c5b" stroke="#a2603f" stroke-width="3"/>
+          <circle cx="248" cy="158" r="4" fill="#f4e6dd"/><circle cx="262" cy="168" r="4" fill="#f4e6dd"/><circle cx="250" cy="174" r="3" fill="#f4e6dd"/>
+        </g>
+
+        <!-- Peroxisoma -->
+        <g data-organelo="peroxisoma" tabindex="0" role="button" aria-label="Peroxisoma">
+          <circle cx="660" cy="480" r="19" fill="#a9bd9f" stroke="#4f6f56" stroke-width="3"/>
+          <rect x="654" y="474" width="12" height="12" rx="3" fill="#4f6f56" opacity=".55"/>
+        </g>
+
+        <!-- Centrosoma / centríolos -->
+        <g data-organelo="centrosoma" tabindex="0" role="button" aria-label="Centrosoma y centríolos">
+          <rect x="445" y="150" width="34" height="12" rx="6" fill="#8d6e63" stroke="#5d4037" stroke-width="2"/>
+          <rect x="456" y="139" width="12" height="34" rx="6" fill="#8d6e63" stroke="#5d4037" stroke-width="2"/>
+        </g>
+
+        <!-- Ribosomas libres -->
+        <g data-organelo="ribosomas" tabindex="0" role="button" aria-label="Ribosomas" fill="#8a6a20">
+          <circle cx="150" cy="520" r="5"/><circle cx="170" cy="535" r="5"/><circle cx="140" cy="545" r="5"/>
+          <circle cx="700" cy="380" r="5"/><circle cx="720" cy="395" r="5"/><circle cx="690" cy="405" r="5"/>
+          <circle cx="380" cy="130" r="5"/><circle cx="400" cy="145" r="5"/>
+          <circle cx="560" cy="540" r="5"/><circle cx="580" cy="525" r="5"/>
+        </g>
+
+        <!-- Núcleo -->
+        <g data-organelo="nucleo" tabindex="0" role="button" aria-label="Núcleo">
+          <circle cx="330" cy="300" r="108" fill="#dbe7d8" stroke="#4f6f56" stroke-width="5"/>
+          <circle cx="330" cy="300" r="97" fill="none" stroke="#4f6f56" stroke-width="2" stroke-dasharray="6 5" opacity=".6"/>
+          <circle cx="300" cy="270" r="8" fill="#4f6f56" opacity=".35"/>
+          <circle cx="365" cy="330" r="6" fill="#4f6f56" opacity=".35"/>
+          <circle cx="350" cy="255" r="5" fill="#4f6f56" opacity=".35"/>
+          <circle class="pulso" cx="330" cy="300" r="30" fill="#6b8f71" stroke="#4f6f56" stroke-width="3"/>
+        </g>
+
+        <!-- Membrana plasmática -->
+        <g data-organelo="membrana" tabindex="0" role="button" aria-label="Membrana plasmática">
+          <ellipse cx="410" cy="310" rx="368" ry="268" fill="none" stroke="#c17c5b" stroke-width="9"/>
+          <ellipse cx="410" cy="310" rx="382" ry="282" fill="none" stroke="#c17c5b" stroke-width="3" opacity=".5"/>
+        </g>
+
+        <!-- Etiquetas -->
+        <g font-size="14" font-weight="600" fill="#5c554d" pointer-events="none" font-family="system-ui,sans-serif">
+          <text x="410" y="30" text-anchor="middle">Membrana plasmática</text>
+          <text x="330" y="435" text-anchor="middle">Núcleo (con nucléolo)</text>
+          <text x="60" y="225">RER</text>
+          <text x="545" y="520">REL</text>
+          <text x="580" y="125">Aparato de Golgi</text>
+          <text x="700" y="290">Mitocondria</text>
+          <text x="215" y="130">Lisosoma</text>
+          <text x="640" y="520">Peroxisoma</text>
+          <text x="430" y="125">Centrosoma</text>
+          <text x="95" y="575">Ribosomas</text>
+          <text x="60" y="70">Citoplasma</text>
+        </g>
+      </svg>
+
+      <div class="leyenda" id="leyendaAnimal" aria-label="Leyenda de organelos"></div>
+    </div>
+
+    <div class="panel-org" id="panelAnimal" aria-live="polite">
+      <div class="placeholder">
+        <span class="grande">🔬</span>
+        <b>¡Explora la célula!</b><br>
+        Haz clic en un organelo del dibujo o en la leyenda de colores para conocerlo a fondo:
+        qué es, qué hace, cómo lo hace y su relevancia en Bioquímica y Farmacia.
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     SECCIÓN 5 · CÉLULA PROCARIOTA + ACCIÓN DE MEDICAMENTOS
+============================================================ -->
+<section id="procariota">
+  <div class="seccion-cab">
+    <div class="seccion-num" style="background:var(--terracota)">5</div>
+    <div>
+      <h2>La célula procariota (bacteria) y la acción de los medicamentos</h2>
+      <p class="seccion-sub" style="margin-bottom:0">Cada estructura bacteriana es una diana terapéutica.
+      Haz clic para descubrir qué antibióticos actúan en cada una. 💊</p>
+    </div>
+  </div>
+
+  <div class="explorador">
+    <div class="svg-marco">
+      <svg viewBox="0 0 840 520" role="img" aria-label="Diagrama interactivo de una bacteria en forma de bacilo">
+        <!-- Flagelo -->
+        <g data-organelo="flagelo" tabindex="0" role="button" aria-label="Flagelo">
+          <path d="M640 260 q40 -10 60 20 q20 30 50 15 q30 -15 45 15 q12 25 35 12"
+            fill="none" stroke="#8d6e63" stroke-width="7" stroke-linecap="round"/>
+        </g>
+
+        <!-- Pili / fimbrias -->
+        <g data-organelo="pili" tabindex="0" role="button" aria-label="Pili y fimbrias" stroke="#a9bd9f" stroke-width="5" stroke-linecap="round">
+          <line x1="170" y1="150" x2="150" y2="110"/><line x1="240" y1="138" x2="230" y2="96"/>
+          <line x1="330" y1="132" x2="328" y2="90"/><line x1="420" y1="132" x2="424" y2="90"/>
+          <line x1="510" y1="138" x2="520" y2="98"/><line x1="590" y1="155" x2="610" y2="118"/>
+          <line x1="170" y1="370" x2="150" y2="410"/><line x1="250" y1="384" x2="240" y2="426"/>
+          <line x1="340" y1="390" x2="340" y2="432"/><line x1="430" y1="390" x2="434" y2="432"/>
+          <line x1="520" y1="384" x2="532" y2="424"/><line x1="595" y1="368" x2="616" y2="404"/>
+        </g>
+
+        <!-- Cápsula -->
+        <g data-organelo="capsula" tabindex="0" role="button" aria-label="Cápsula">
+          <rect x="140" y="140" width="500" height="240" rx="120" fill="#e3ece2" opacity=".75" stroke="#6b8f71" stroke-width="4" stroke-dasharray="10 7"/>
+        </g>
+
+        <!-- Citoplasma -->
+        <g data-organelo="citoplasma-b" tabindex="0" role="button" aria-label="Citoplasma bacteriano">
+          <rect x="165" y="165" width="450" height="190" rx="95" fill="#f1ead9"/>
+        </g>
+
+        <!-- Nucleoide (ADN circular) -->
+        <g data-organelo="nucleoide" tabindex="0" role="button" aria-label="Nucleoide: ADN circular">
+          <path class="pulso" d="M330 260 q-40 -45 10 -60 q55 -15 70 25 q15 40 -25 55 q-45 15 -65 -20 q-15 -30 20 -40"
+            fill="none" stroke="#c17c5b" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="365" cy="245" r="42" fill="none" stroke="#c17c5b" stroke-width="3" opacity=".4"/>
+        </g>
+
+        <!-- Plásmidos -->
+        <g data-organelo="plasmidos" tabindex="0" role="button" aria-label="Plásmidos">
+          <circle cx="240" cy="300" r="17" fill="none" stroke="#d9a441" stroke-width="5"/>
+          <circle cx="520" cy="215" r="13" fill="none" stroke="#d9a441" stroke-width="5"/>
+        </g>
+
+        <!-- Ribosomas 70S -->
+        <g data-organelo="ribosomas70" tabindex="0" role="button" aria-label="Ribosomas 70S" fill="#8a6a20">
+          <circle cx="210" cy="220" r="6"/><circle cx="230" cy="245" r="6"/><circle cx="200" cy="330" r="6"/>
+          <circle cx="270" cy="330" r="6"/><circle cx="300" cy="180" r="6"/><circle cx="460" cy="320" r="6"/>
+          <circle cx="490" cy="290" r="6"/><circle cx="550" cy="320" r="6"/><circle cx="560" cy="250" r="6"/>
+          <circle cx="430" cy="180" r="6"/><circle cx="470" cy="200" r="6"/><circle cx="380" cy="330" r="6"/>
+        </g>
+
+        <!-- Pared celular (peptidoglucano) -->
+        <g data-organelo="pared" tabindex="0" role="button" aria-label="Pared celular de peptidoglucano">
+          <rect x="152" y="152" width="476" height="216" rx="108" fill="none" stroke="#d9a441" stroke-width="8"/>
+        </g>
+
+        <!-- Membrana plasmática bacteriana -->
+        <g data-organelo="membrana-b" tabindex="0" role="button" aria-label="Membrana plasmática bacteriana">
+          <rect x="163" y="163" width="454" height="194" rx="97" fill="none" stroke="#c17c5b" stroke-width="5"/>
+        </g>
+
+        <!-- Etiquetas -->
+        <g font-size="14" font-weight="600" fill="#5c554d" pointer-events="none" font-family="system-ui,sans-serif">
+          <text x="655" y="470">Flagelo</text>
+          <text x="90" y="95">Pili / fimbrias</text>
+          <text x="80" y="150">Cápsula</text>
+          <text x="80" y="185">Pared (peptidoglucano)</text>
+          <text x="80" y="218">Membrana</text>
+          <text x="330" y="160" text-anchor="middle">Nucleoide (ADN circular)</text>
+          <text x="196" y="345">Plásmido</text>
+          <text x="540" y="365">Ribosomas 70S</text>
+          <text x="180" y="265">Citoplasma</text>
+        </g>
+      </svg>
+
+      <div class="leyenda" id="leyendaBacteria" aria-label="Leyenda de estructuras bacterianas"></div>
+    </div>
+
+    <div class="panel-org" id="panelBacteria" aria-live="polite">
+      <div class="placeholder">
+        <span class="grande">🦠</span>
+        <b>¡Explora la bacteria!</b><br>
+        Haz clic en una estructura del dibujo o en la leyenda para conocerla…
+        y descubrir qué medicamentos actúan justo ahí. 💊
+      </div>
+    </div>
+  </div>
+
+  <div class="caja-destacada">
+    <h3>🛡️ ¿Por qué los antibióticos no dañan (mucho) nuestras células?</h3>
+    <p>Porque apuntan a estructuras <b>exclusivas o muy diferentes</b> en la bacteria: nosotros no tenemos
+    pared de peptidoglucano, nuestros ribosomas son 80S (no 70S), nuestra ADN girasa es distinta y no
+    fabricamos ácido fólico (lo obtenemos de la dieta). Este principio se llama <b>toxicidad selectiva</b>
+    y es la base de toda la quimioterapia antimicrobiana. Cuando un antibiótico sí nos afecta
+    (por ejemplo, daño renal por aminoglucósidos), suele deberse a parecidos parciales o a acumulación del fármaco.</p>
+  </div>
+</section>
+<!-- ============================================================
+     SECCIÓN 6 · CÉLULA VEGETAL
+============================================================ -->
+<section id="vegetal">
+  <div class="seccion-cab">
+    <div class="seccion-num" style="background:var(--ambar)">6</div>
+    <div>
+      <h2>La célula vegetal y su diferencia con la animal</h2>
+      <p class="seccion-sub" style="margin-bottom:0">Otra forma de ser eucariota: con pared, cloroplastos
+      y una gran vacuola. Haz clic en cada estructura para explorarla.</p>
+    </div>
+  </div>
+
+  <div class="explorador">
+    <div class="svg-marco">
+      <svg viewBox="0 0 820 560" role="img" aria-label="Diagrama interactivo de una célula vegetal">
+        <!-- Citoplasma -->
+        <g data-organelo="citoplasma-v" tabindex="0" role="button" aria-label="Citoplasma">
+          <rect x="160" y="100" width="500" height="360" rx="24" fill="#eef0e2"/>
+        </g>
+
+        <!-- Vacuola central -->
+        <g data-organelo="vacuola" tabindex="0" role="button" aria-label="Vacuola central">
+          <path d="M330 160 q150 -45 250 30 q65 50 25 125 q-40 85 -175 80 q-140 -5 -140 -100 q0 -100 40 -135 z"
+            fill="#d7e4ea" stroke="#7ba3b5" stroke-width="4" opacity=".95"/>
+          <text x="430" y="290" text-anchor="middle" font-size="15" font-weight="600" fill="#4a6b7a" pointer-events="none" font-family="system-ui,sans-serif">Vacuola central</text>
+        </g>
+
+        <!-- Núcleo -->
+        <g data-organelo="nucleo-v" tabindex="0" role="button" aria-label="Núcleo">
+          <circle cx="235" cy="220" r="72" fill="#dbe7d8" stroke="#4f6f56" stroke-width="5"/>
+          <circle class="pulso" cx="235" cy="220" r="20" fill="#6b8f71" stroke="#4f6f56" stroke-width="3"/>
+        </g>
+
+        <!-- Cloroplastos -->
+        <g data-organelo="cloroplastos" tabindex="0" role="button" aria-label="Cloroplastos" transform="rotate(-12 250 400)">
+          <ellipse cx="250" cy="400" rx="62" ry="32" fill="#8fae7f" stroke="#4f6f56" stroke-width="3"/>
+          <line x1="210" y1="392" x2="290" y2="392" stroke="#4f6f56" stroke-width="3"/>
+          <line x1="205" y1="402" x2="295" y2="402" stroke="#4f6f56" stroke-width="3"/>
+          <line x1="212" y1="412" x2="288" y2="412" stroke="#4f6f56" stroke-width="3"/>
+        </g>
+        <g data-organelo="cloroplastos" tabindex="0" role="button" aria-label="Cloroplastos" transform="rotate(10 600 130)">
+          <ellipse cx="600" cy="130" rx="52" ry="27" fill="#8fae7f" stroke="#4f6f56" stroke-width="3"/>
+          <line x1="566" y1="123" x2="634" y2="123" stroke="#4f6f56" stroke-width="3"/>
+          <line x1="562" y1="132" x2="638" y2="132" stroke="#4f6f56" stroke-width="3"/>
+          <line x1="568" y1="141" x2="632" y2="141" stroke="#4f6f56" stroke-width="3"/>
+        </g>
+        <g data-organelo="cloroplastos" tabindex="0" role="button" aria-label="Cloroplastos" transform="rotate(6 450 438)">
+          <ellipse cx="450" cy="438" rx="46" ry="22" fill="#8fae7f" stroke="#4f6f56" stroke-width="3"/>
+          <line x1="420" y1="432" x2="480" y2="432" stroke="#4f6f56" stroke-width="3"/>
+          <line x1="417" y1="440" x2="483" y2="440" stroke="#4f6f56" stroke-width="3"/>
+          <line x1="422" y1="448" x2="478" y2="448" stroke="#4f6f56" stroke-width="3"/>
+        </g>
+
+        <!-- Mitocondria -->
+        <g data-organelo="mitocondria-v" tabindex="0" role="button" aria-label="Mitocondria" transform="rotate(-10 600 432)">
+          <ellipse cx="600" cy="432" rx="46" ry="21" fill="#e8b04b" stroke="#b5822a" stroke-width="3"/>
+          <path d="M568 432 q8 -11 16 0 q8 11 16 0 q8 -11 16 0 q8 11 16 0" fill="none" stroke="#b5822a" stroke-width="3"/>
+        </g>
+
+        <!-- RER -->
+        <g data-organelo="rer-v" tabindex="0" role="button" aria-label="Retículo endoplásmico rugoso">
+          <path d="M175 320 q30 -22 60 0 q30 22 60 0" fill="none" stroke="#d9a441" stroke-width="8" stroke-linecap="round"/>
+          <path d="M180 355 q28 -20 56 0 q28 20 56 0" fill="none" stroke="#d9a441" stroke-width="8" stroke-linecap="round"/>
+          <g fill="#8a6a20">
+            <circle cx="190" cy="314" r="3.5"/><circle cx="220" cy="314" r="3.5"/><circle cx="250" cy="326" r="3.5"/><circle cx="280" cy="314" r="3.5"/>
+            <circle cx="195" cy="349" r="3.5"/><circle cx="225" cy="349" r="3.5"/><circle cx="255" cy="361" r="3.5"/>
+          </g>
+        </g>
+
+        <!-- Golgi -->
+        <g data-organelo="golgi-v" tabindex="0" role="button" aria-label="Aparato de Golgi">
+          <path d="M380 120 q45 -20 90 0" fill="none" stroke="#6b8f71" stroke-width="8" stroke-linecap="round"/>
+          <path d="M388 138 q37 -16 74 0" fill="none" stroke="#6b8f71" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="372" cy="128" r="6" fill="#6b8f71"/><circle cx="478" cy="128" r="6" fill="#6b8f71"/>
+        </g>
+
+        <!-- Plasmodesmos -->
+        <g data-organelo="plasmodesmos" tabindex="0" role="button" aria-label="Plasmodesmos" stroke="#a2603f" stroke-width="4" stroke-linecap="round">
+          <line x1="240" y1="82" x2="240" y2="98"/><line x1="420" y1="82" x2="420" y2="98"/>
+          <line x1="560" y1="82" x2="560" y2="98"/><line x1="300" y1="462" x2="300" y2="478"/>
+          <line x1="480" y1="462" x2="480" y2="478"/><line x1="142" y1="280" x2="158" y2="280"/>
+          <line x1="662" y1="280" x2="678" y2="280"/>
+        </g>
+
+        <!-- Membrana plasmática -->
+        <g data-organelo="membrana-v" tabindex="0" role="button" aria-label="Membrana plasmática">
+          <rect x="158" y="98" width="504" height="364" rx="26" fill="none" stroke="#c17c5b" stroke-width="5"/>
+        </g>
+
+        <!-- Pared celular -->
+        <g data-organelo="pared-v" tabindex="0" role="button" aria-label="Pared celular de celulosa">
+          <rect x="140" y="80" width="540" height="400" rx="30" fill="none" stroke="#6b8f71" stroke-width="12"/>
+        </g>
+
+        <!-- Etiquetas -->
+        <g font-size="14" font-weight="600" fill="#5c554d" pointer-events="none" font-family="system-ui,sans-serif">
+          <text x="410" y="66" text-anchor="middle">Pared celular de celulosa (con plasmodesmos)</text>
+          <text x="80" y="120">Membrana</text>
+          <text x="160" y="180">Núcleo</text>
+          <text x="120" y="300">RER</text>
+          <text x="380" y="100">Golgi</text>
+          <text x="150" y="445">Cloroplasto</text>
+          <text x="560" y="480">Mitocondria</text>
+          <text x="700" y="470">Citoplasma</text>
+        </g>
+      </svg>
+
+      <div class="leyenda" id="leyendaVegetal" aria-label="Leyenda de estructuras vegetales"></div>
+    </div>
+
+    <div class="panel-org" id="panelVegetal" aria-live="polite">
+      <div class="placeholder">
+        <span class="grande">🌱</span>
+        <b>¡Explora la célula vegetal!</b><br>
+        Haz clic en una estructura del dibujo o en la leyenda para conocer qué es,
+        qué hace y cómo lo hace.
+      </div>
+    </div>
+  </div>
+
+  <h2 class="subtitulo-seccion">Diferencias clave con la célula animal</h2>
+  <div class="tabla-scroll">
+    <table>
+      <thead><tr><th>Rasgo</th><th>Célula vegetal</th><th>Célula animal</th></tr></thead>
+      <tbody>
+        <tr><td>Pared celular</td><td>Sí, rígida, de <b>celulosa</b></td><td>No; solo membrana plasmática flexible</td></tr>
+        <tr><td>Nutrición</td><td>Autótrofa: <b>cloroplastos</b> realizan la fotosíntesis</td><td>Heterótrofa: debe obtener materia orgánica del alimento</td></tr>
+        <tr><td>Vacuolas</td><td>Una <b>vacuola central</b> enorme (hasta el 80–90 % del volumen)</td><td>Vacuolas pequeñas y temporales (o ausentes)</td></tr>
+        <tr><td>Forma</td><td>Fija, rectangular/poligonal, dada por la pared</td><td>Redondeada e irregular, adaptable</td></tr>
+        <tr><td>Comunicación entre células</td><td><b>Plasmodesmos</b> (canales a través de la pared)</td><td>Uniones gap, desmosomas, uniones estrechas</td></tr>
+        <tr><td>Centríolos</td><td>Ausentes en plantas superiores</td><td>Presentes (centrosoma organiza el huso mitótico)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="caja-destacada">
+    <h3>🌿 Relevancia farmacéutica: la farmacia nació de las plantas</h3>
+    <p>Muchos fármacos esenciales provienen de <b>metabolitos secundarios</b> que las plantas fabrican
+    (a menudo para defenderse) y almacenan en sus <b>vacuolas</b>:</p>
+    <ul>
+      <li><b>Digoxina</b> (cardiotónico) — de <i>Digitalis purpurea</i> y <i>D. lanata</i>.</li>
+      <li><b>Morfina</b> (analgesico opioide) — del látex de <i>Papaver somniferum</i>.</li>
+      <li><b>Atropina</b> (anticolinérgico) — de <i>Atropa belladonna</i>.</li>
+      <li><b>Quinina</b> (antipalúdico) — de la corteza de <i>Cinchona</i>.</li>
+      <li><b>Paclitaxel</b> (antineoplásico) — de la corteza del tejo, <i>Taxus brevifolia</i>.</li>
+      <li><b>Ácido acetilsalicílico</b> — inspirado en el salicilato de la corteza de sauce (<i>Salix</i>).</li>
+    </ul>
+    <p>Estudiar la célula vegetal es estudiar la fábrica original de buena parte de nuestro arsenal terapéutico.</p>
+  </div>
+</section>
+<!-- ============================================================
+     SECCIÓN 7 · RESUMEN
+============================================================ -->
+<section id="resumen">
+  <div class="seccion-cab">
+    <div class="seccion-num" style="background:var(--terracota)">7</div>
+    <div>
+      <h2>Para llevar a casa</h2>
+      <p class="seccion-sub" style="margin-bottom:0">Si solo recuerdas cinco ideas de esta unidad, que sean estas.</p>
+    </div>
+  </div>
+
+  <div class="grid grid-2 resumen-grid">
+    <div class="card resumen-card">
+      <h3>La célula es la unidad de la vida</h3>
+      <p>Todo ser vivo está hecho de células, toda célula viene de otra célula y toda función vital
+      (y toda enfermedad) tiene su raíz en lo que ocurre dentro de ellas.</p>
+    </div>
+    <div class="card resumen-card">
+      <h3>La vida se organiza por niveles</h3>
+      <p>Molécula → organelo → célula → tejido → órgano → sistema → organismo. Los fármacos son moléculas
+      que actúan sobre dianas celulares para producir efectos en el organismo completo.</p>
+    </div>
+    <div class="card resumen-card">
+      <h3>Procariota ≠ eucariota, y eso salva vidas</h3>
+      <p>Las diferencias entre ambas (pared de peptidoglucano, ribosomas 70S vs 80S, ADN girasa, síntesis
+      de folato) son la base de la toxicidad selectiva de los antibióticos.</p>
+    </div>
+    <div class="card resumen-card">
+      <h3>Cada organelo es una diana terapéutica</h3>
+      <p>Membrana (receptores), mitocondria (toxicidad), RER y Golgi (biofármacos), lisosoma
+      (enfermedades de depósito): la farmacología es biología celular aplicada.</p>
+    </div>
+    <div class="card resumen-card">
+      <h3>Las plantas son fábricas de fármacos</h3>
+      <p>Cloroplastos y vacuolas producen y almacenan metabolitos secundarios que se convirtieron en
+      medicamentos esenciales: digoxina, morfina, atropina, quinina, paclitaxel…</p>
+    </div>
+  </div>
+
+  <div class="cierre">
+    <p>«Donde un biólogo ve una célula, un farmacéutico ve mil dianas terapéuticas esperando
+    un medicamento. Domina la célula y dominarás la base de tu profesión.»</p>
+    <p class="firma">— Tu viaje por la Biología Celular apenas comienza. ¡Nos vemos en el laboratorio! 🔬</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  Material educativo interactivo · Biología Celular para Bioquímica y Farmacia ·
+  Página autocontenida: funciona sin conexión ni servidor.
+</footer>
+<script>
+"use strict";
+
+/* ============================================================
+   SECCIÓN 2 · Datos de niveles de organización
+============================================================ */
+const NIVELES = {
+  atomos: {
+    titulo: "Átomos y moléculas",
+    texto: "El nivel más básico de la vida: átomos (C, H, O, N, P, S…) que se combinan en moléculas como agua, glucosa, lípidos, proteínas y ácidos nucleicos. Toda la química de la vida ocurre aquí.",
+    farmacia: "Los fármacos SON moléculas: la aspirina (C₉H₈O₄), la insulina (una proteína), los antivirales (análogos de nucleósidos). Diseñar un medicamento es diseñar una molécula."
+  },
+  organelos: {
+    titulo: "Organelos",
+    texto: "Estructuras especializadas dentro de la célula, cada una con una función: la mitocondria produce energía, el núcleo guarda el ADN, los ribosomas fabrican proteínas, el Golgi las empaqueta.",
+    farmacia: "Muchos fármacos actúan sobre organelos concretos: los antibióticos sobre el ribosoma bacteriano, los antineoplásicos sobre el huso mitótico, y la toxicidad de muchos fármacos es daño mitocondrial."
+  },
+  celula: {
+    titulo: "Célula",
+    texto: "La unidad básica de la vida: la estructura más pequeña que por sí sola puede nutrirse, relacionarse y reproducirse. Existen dos grandes tipos de organización: procariota y eucariota.",
+    farmacia: "La célula es LA diana terapéutica por excelencia: receptores de membrana, canales iónicos, enzimas intracelulares. Casi todo medicamento actúa modificando el comportamiento de una célula."
+  },
+  tejidos: {
+    titulo: "Tejidos",
+    texto: "Conjuntos de células similares que cooperan en una función. En el cuerpo humano hay cuatro básicos: epitelial, conectivo, muscular y nervioso.",
+    farmacia: "La histopatología (diagnóstico de tejidos en biopsias) detecta enfermedad cuando la arquitectura tisular se altera. Además, la absorción y distribución de fármacos depende del tejido que atraviesan."
+  },
+  organos: {
+    titulo: "Órganos",
+    texto: "Varios tejidos organizados para cumplir funciones complejas: el hígado, el corazón, el riñón, el cerebro.",
+    farmacia: "El hígado metaboliza (biotransforma) la mayoría de los fármacos y el riñón los elimina: por eso se ajustan dosis en insuficiencia hepática o renal. La hepatotoxicidad y nefrotoxicidad son efectos adversos clave."
+  },
+  sistemas: {
+    titulo: "Sistemas y aparatos",
+    texto: "Órganos coordinados entre sí: aparato digestivo, sistema circulatorio, sistema nervioso, sistema inmune…",
+    farmacia: "Clasificamos muchos fármacos por el sistema sobre el que actúan: antihipertensivos (cardiovascular), ansiolíticos (nervioso), antiácidos (digestivo), inmunosupresores (inmune)."
+  },
+  organismo: {
+    titulo: "Organismo",
+    texto: "El ser vivo completo, resultado de la integración de todos los niveles anteriores funcionando de manera coordinada.",
+    farmacia: "La farmacocinética estudia qué le hace el organismo al fármaco (absorción, distribución, metabolismo, excreción) y la farmacodinamia, qué le hace el fármaco al organismo."
+  },
+  poblacion: {
+    titulo: "Población → Ecosistema → Biosfera",
+    texto: "Los organismos no viven aislados: forman poblaciones (misma especie), comunidades y ecosistemas; el conjunto de todos es la biosfera.",
+    farmacia: "La salud pública y la epidemiología trabajan a este nivel: campañas de vacunación, vigilancia de resistencia antibiótica en la población y estudios de efectividad de medicamentos en comunidades."
+  }
+};
+
+const panelNivel = document.getElementById("panelNivel");
+document.querySelectorAll("#listaNiveles .nivel").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll("#listaNiveles .nivel").forEach(function(b){ b.classList.remove("active"); });
+    btn.classList.add("active");
+    const d = NIVELES[btn.dataset.nivel];
+    panelNivel.innerHTML =
+      '<div class="aparecer"><h3>' + d.titulo + '</h3>' +
+      '<p>' + d.texto + '</p>' +
+      '<div class="farmacia-tag"><b>💊 En farmacia:</b> ' + d.farmacia + '</div></div>';
+  });
+});
+
+/* ============================================================
+   SECCIÓN 3 · Comparador procariota vs eucariota
+============================================================ */
+const VS_DATA = {
+  tamano: {
+    titulo: "Tamaño",
+    proc: "Pequeñas: entre 1 y 10 µm. Una bacteria cabría cientos de veces dentro de una de tus células.",
+    euc: "Más grandes: entre 10 y 100 µm. Su mayor volumen permite compartimentar funciones en organelos."
+  },
+  nucleo: {
+    titulo: "Núcleo",
+    proc: "NO tiene núcleo verdadero. Su ADN queda libre en el citoplasma, en una región llamada nucleoide.",
+    euc: "SÍ tiene núcleo: el ADN está encerrado en una doble membrana (envoltura nuclear) con poros que regulan qué entra y sale."
+  },
+  organelos: {
+    titulo: "Organelos membranosos",
+    proc: "Ausentes: sin mitocondrias, sin retículo endoplásmico, sin Golgi. Todo ocurre en el citoplasma o en la membrana.",
+    euc: "Presentes y especializados: mitocondria (energía), RER y Golgi (proteínas), lisosomas (digestión), peroxisomas (detoxificación)."
+  },
+  adn: {
+    titulo: "ADN",
+    proc: "Un único cromosoma circular y 'desnudo' (sin histonas), más pequeños anillos extra llamados plásmidos.",
+    euc: "Varios cromosomas lineales, enrollados en proteínas histonas (cromatina), siempre dentro del núcleo."
+  },
+  ribosomas: {
+    titulo: "Ribosomas",
+    proc: "70S: formados por subunidades 50S + 30S. Son la diana de macrólidos, tetraciclinas y aminoglucósidos.",
+    euc: "80S en el citosol: subunidades 60S + 40S. Lo bastante distintos del 70S como para que los antibióticos nos respeten."
+  },
+  pared: {
+    titulo: "Pared celular",
+    proc: "Las bacterias tienen pared de peptidoglucano (mureina), que les da forma y resistencia osmótica.",
+    euc: "Las células animales NO tienen pared. Las vegetales la tienen de celulosa y los hongos de quitina."
+  },
+  reproduccion: {
+    titulo: "Reproducción",
+    proc: "Fisión binaria: la célula se parte en dos. Simple y rapidísima (E. coli: cada ~20 minutos).",
+    euc: "Mitosis (células somáticas) y meiosis (células sexuales): procesos complejos con huso mitótico y citocinesis."
+  },
+  ejemplos: {
+    titulo: "Ejemplos",
+    proc: "Bacterias: Escherichia coli, Staphylococcus aureus, Streptococcus pneumoniae, Mycobacterium tuberculosis. También las arqueas.",
+    euc: "Todas las células humanas, las células vegetales, los hongos (Candida, Aspergillus) y los protozoos (Plasmodium, el parásito de la malaria)."
+  }
+};
+
+const datoProc = document.getElementById("datoProc");
+const datoEuc = document.getElementById("datoEuc");
+const panelProc = document.getElementById("panelProc");
+const panelEuc = document.getElementById("panelEuc");
+
+function renderVS(clave){
+  const d = VS_DATA[clave];
+  datoProc.innerHTML = '<span class="vs-dato-tit">' + d.titulo + ' · Procariota</span>' + d.proc;
+  datoEuc.innerHTML = '<span class="vs-dato-tit">' + d.titulo + ' · Eucariota</span>' + d.euc;
+  panelProc.classList.add("resaltado");
+  panelEuc.classList.add("resaltado");
+}
+
+document.querySelectorAll("#vsTabs .vs-tab").forEach(function(tab){
+  tab.addEventListener("click", function(){
+    document.querySelectorAll("#vsTabs .vs-tab").forEach(function(t){
+      t.classList.remove("active");
+      t.setAttribute("aria-selected", "false");
+    });
+    tab.classList.add("active");
+    tab.setAttribute("aria-selected", "true");
+    renderVS(tab.dataset.caract);
+  });
+});
+renderVS("tamano");
+</script>
+<script>
+"use strict";
+
+/* ============================================================
+   SECCIÓN 4 · Datos de la célula animal
+============================================================ */
+const ANIMAL = {
+  membrana: {
+    nombre: "Membrana plasmática", color: "#c17c5b",
+    queEs: "Una bicapa de fosfolípidos con proteínas insertadas que envuelve a toda la célula y la separa del exterior. Es flexible, selectiva y está en constante renovación.",
+    funcion: "Controla qué entra y qué sale de la célula, mantiene el potencial eléctrico de la membrana y recibe señales del exterior (hormonas, neurotransmisores).",
+    como: "Los fosfolípidos se autoensamblan en bicapa con las cabezas hidrofílicas hacia afuera y las colas hidrofóbicas hacia adentro. Las proteínas transportadoras mueven sustancias (canales, bombas como la Na⁺/K⁺-ATPasa) y los receptores captan señales y las transmiten al interior.",
+    farmacia: "Es LA gran diana farmacológica: la mayoría de los fármacos actúan sobre receptores de membrana (betabloqueadores sobre receptores β-adrenérgicos, antihistamínicos sobre receptores H1) o sobre canales iónicos (anestésicos locales, antihipertensivos bloqueantes de calcio)."
+  },
+  nucleo: {
+    nombre: "Núcleo (con nucléolo)", color: "#6b8f71",
+    queEs: "El organelo más grande: una esfera rodeada por una doble membrana (envoltura nuclear) con poros. Contiene el ADN organizado en cromosomas y, en su interior, el nucléolo.",
+    funcion: "Guarda y protege la información genética, controla la expresión de los genes y coordina el crecimiento y la división celular. El nucléolo fabrica las subunidades ribosómicas.",
+    como: "El ADN se transcribe a ARN mensajero (ARNm) dentro del núcleo; el ARNm maduro sale por los poros nucleares hacia los ribosomas. En el nucléolo se transcribe el ARN ribosómico (ARNr) y se ensamblan las subunidades del ribosoma.",
+    farmacia: "Los antineoplásicos (quimioterapia) atacan el ADN o su replicación: antimetabolitos, agentes alquilantes, inhibidores de topoisomerasas. Los corticoides actúan sobre receptores que viajan al núcleo y cambian la expresión génica."
+  },
+  rer: {
+    nombre: "Retículo endoplásmico rugoso (RER)", color: "#d9a441",
+    queEs: "Una red de sacos membranosos aplanados (cisternas) conectados al núcleo, cubiertos de ribosomas que le dan su aspecto 'rugoso'.",
+    funcion: "Sintetiza, pliega y controla la calidad de las proteínas destinadas a la secreción, a la membrana o a los lisosomas.",
+    como: "Los ribosomas unidos a su membrana traducen el ARNm e introducen la proteína naciente al interior del RER, donde chaperonas la pliegan correctamente y se añaden los primeros azúcares (glicosilación inicial). Las proteínas mal plegadas se degradan.",
+    farmacia: "Las células productoras de biofármacos (insulina, anticuerpos monoclonales, hormonas recombinantes) dependen de un RER potente. El estrés del RER participa en diabetes, Alzheimer y enfermedades hepáticas."
+  },
+  rel: {
+    nombre: "Retículo endoplásmico liso (REL)", color: "#c17c5b",
+    queEs: "Una red de túbulos membranosos sin ribosomas, continua con el RER. Muy desarrollado en hepatocitos (hígado) y células productoras de esteroides.",
+    funcion: "Sintetiza lípidos y esteroides, almacena calcio (en el músculo: retículo sarcoplásmico) y detoxifica fármacos y tóxicos.",
+    como: "Sus enzimas (como el sistema citocromo P450) modifican moléculas hidrofóbicas para hacerlas más solubles y eliminables. Sus bombas de calcio (SERCA) secuestran Ca²⁺ y lo liberan cuando hace falta.",
+    farmacia: "El citocromo P450 del REL hepático metaboliza la mayoría de los fármacos: de aquí salen las interacciones medicamentosas (un fármaco que induce o inhibe el P450 cambia los niveles de otro). La hipertrofia del REL es un signo de adaptación al consumo crónico de fármacos o alcohol."
+  },
+  golgi: {
+    nombre: "Aparato de Golgi", color: "#6b8f71",
+    queEs: "Una pila de sacos membranosos aplanados, como una pila de platos curvados, con una cara de entrada (cis) y una de salida (trans).",
+    funcion: "Recibe las proteínas y lípidos del retículo endoplásmico, los modifica, los clasifica y los empaqueta en vesículas con destino específico.",
+    como: "En sus cisternas se completa la glicosilación (se recortan y añaden azúcares) y se fosforilan proteínas. En la cara trans, las vesículas cargadas se desprenden hacia la membrana (secreción), los lisosomas u otros destinos, como un centro de mensajería.",
+    farmacia: "La glicosilación del Golgi determina la calidad y duración de los biofármacos (anticuerpos, eritropoyetina): por eso se producen en células de mamífero y no en bacterias. Los errores de glicosilación causan enfermedades congénitas (CDG)."
+  },
+  mitocondria: {
+    nombre: "Mitocondria", color: "#e8b04b",
+    queEs: "Un organelo de doble membrana: la externa lisa y la interna plegada en crestas (crestas mitocondriales). Tiene su propio ADN circular y sus propios ribosomas, herencia de su origen bacteriano (endosimbiosis).",
+    funcion: "La 'central energética': produce la mayor parte del ATP de la célula por respiración aeróbica. También regula la apoptosis (muerte celular programada) y el metabolismo del calcio.",
+    como: "En la matriz ocurre el ciclo de Krebs; en la membrana interna, la cadena transportadora de electrones bombea protones (H⁺) al espacio intermembrana creando un gradiente electroquímico; al volver, los protones hacen girar la ATP sintasa, que fabrica ATP (fosforilación oxidativa).",
+    farmacia: "La toxicidad mitocondrial es un efecto adverso clásico: algunos antirretrovirales causan acidosis láctica, y el exceso de paracetamol agota el glutatión y daña las mitocondrias hepáticas. Sus ribosomas tipo bacteriano explican la ototoxicidad de los aminoglucósidos."
+  },
+  lisosoma: {
+    nombre: "Lisosoma", color: "#c17c5b",
+    queEs: "Una vesícula esférica rodeada de membrana, cargada con unas 50 enzimas hidrolíticas ácidas. Su interior tiene pH ≈ 4,8, muy ácido.",
+    funcion: "El 'sistema digestivo' de la célula: degrada macromoléculas, orgánulos viejos (autofagia) y material fagocitado (bacterias, restos celulares).",
+    como: "Su membrana bombea protones hacia adentro para acidificar el interior, activando las hidrolasas ácidas que rompen proteínas, lípidos, azúcares y ácidos nucleicos. Si el lisosoma se rompiera, la célula se autodigeriría.",
+    farmacia: "Las enfermedades de depósito lisosomal (Gaucher, Fabry, Pompe) se tratan con terapia de reemplazo enzimático: biofármacos que son enzimas lisosomales producidas en laboratorio. Los fármacos básicos débiles (como la cloroquina) se acumulan en lisosomas."
+  },
+  peroxisoma: {
+    nombre: "Peroxisoma", color: "#a9bd9f",
+    queEs: "Una pequeña vesícula con enzimas oxidativas, especialmente la catalasa. Abundante en hígado y riñón.",
+    funcion: "Oxida ácidos grasos de cadena muy larga, detoxifica sustancias (incluido el alcohol) y neutraliza el peróxido de hidrógeno, un radical tóxico.",
+    como: "Sus oxidasas generan peróxido de hidrógeno (H₂O₂) al oxidar sustratos, y la catalasa lo descompone inmediatamente en agua y oxígeno: 2 H₂O₂ → 2 H₂O + O₂.",
+    farmacia: "Los fibratos (hipolipemiantes) actúan activando receptores PPAR que estimulan la oxidación de ácidos grasos en peroxisomas. El metabolismo del etanol en el peroxisoma contribuye al daño hepático por alcohol."
+  },
+  centrosoma: {
+    nombre: "Centrosoma y centríolos", color: "#8d6e63",
+    queEs: "Una pareja de cilindros formados por microtúbulos (los centríolos), dispuestos en ángulo recto cerca del núcleo, rodeados de material pericentriolar.",
+    funcion: "Es el principal centro organizador de microtúbulos: organiza el citoesqueleto y forma el huso mitótico durante la división celular.",
+    como: "Del centrosoma nuclean (nacen) los microtúbulos. En mitosis, los dos centrosomas se separan a polos opuestos y tejen el huso que reparte los cromosomas entre las células hijas.",
+    farmacia: "Los alcaloides de la vinca (vincristina, vinblastina) y los taxanos (paclitaxel) alteran los microtúbulos del huso y frenan la división de células cancerosas: son quimioterapia clásica dirigida a este sistema."
+  },
+  citoesqueleto: {
+    nombre: "Citoesqueleto", color: "#b9c4ae",
+    queEs: "Una red de filamentos proteicos que recorre todo el citoplasma: microtúbulos (tubulina), microfilamentos (actina) y filamentos intermedios (queratina, vimentina…).",
+    funcion: "Da forma y resistencia a la célula, permite su movimiento, el transporte interno de vesículas y la división celular.",
+    como: "Los filamentos se polimerizan y despolimerizan dinámicamente; las proteínas motoras (kinesina, dineína, miosina) 'caminan' sobre ellos arrastrando cargas, usando ATP como combustible.",
+    farmacia: "Además de los antineoplásicos antimicrotúbulos, la colchicina (gota) inhibe la polimerización de microtúbulos en leucocitos. Los defectos de filamentos intermedios causan enfermedades de piel y musculares."
+  },
+  ribosomas: {
+    nombre: "Ribosomas", color: "#8a6a20",
+    queEs: "Pequeñas fábricas de proteínas formadas por ARN ribosómico y proteínas, con dos subunidades (60S + 40S = 80S en eucariotas). Libres en el citosol o unidos al RER.",
+    funcion: "Sintetizan todas las proteínas de la célula traduciendo la información del ARNm.",
+    como: "Leen el ARNm en tripletes (codones); los ARNt traen el aminoácido correspondiente y el ribosoma los une con enlaces peptídicos, alargando la cadena proteica a razón de varios aminoácidos por segundo.",
+    farmacia: "Los ribosomas libres fabrican proteínas para uso interno; los del RER, proteínas secretadas (hormonas, anticuerpos). Muchos errores congénitos de traducción causan enfermedades, y algunos fármacos (atalurén) intentan 'leer a través' de codones de parada prematuros."
+  },
+  citoplasma: {
+    nombre: "Citoplasma y citosol", color: "#f1ead9",
+    queEs: "Todo el contenido celular entre la membrana y el núcleo. Su parte líquida, el citosol, es una solución acuosa con iones, metabolitos y proteínas donde flotan los organelos.",
+    funcion: "Es el escenario de gran parte del metabolismo: glucólisis, síntesis de ácidos grasos, vía de las pentosas fosfato y muchas señales intracelulares.",
+    como: "En el citosol, las enzimas glucolíticas rompen la glucosa en piruvato generando ATP y NADH sin necesidad de oxígeno; otras rutas citosólicas fabrican bloques para membranas y nucleótidos.",
+    farmacia: "Los antimetabolitos (metotrexato, 5-fluorouracilo) inhiben enzimas de rutas citosólicas de síntesis de nucleótidos, frenando a las células que más se dividen: las cancerosas."
+  }
+};
+</script>
+<script>
+"use strict";
+
+/* ============================================================
+   SECCIÓN 5 · Datos de la bacteria (con acción de medicamentos)
+============================================================ */
+const BACTERIA = {
+  capsula: {
+    nombre: "Cápsula", color: "#6b8f71",
+    queEs: "Una capa externa de polisacáridos (a veces polipéptidos) que rodea a la pared celular, como un abrigo gelatinoso.",
+    funcion: "Protege a la bacteria de la fagocitosis por nuestras defensas, evita la desecación y ayuda a adherirse a superficies (dientes, catéteres, válvulas cardíacas).",
+    como: "Su superficie resbaladiza e hidrofílica dificulta que los macrófagos la 'agarren' y la engullan; además actúa como barrera física frente a anticuerpos y complemento.",
+    medicamento: [
+      "No es diana directa de antibióticos, pero SÍ de vacunas: las vacunas antineumocócica, antimeningocócica y contra Haemophilus influenzae usan polisacáridos capsulares como antígeno.",
+      "Las bacterias encapsuladas (Streptococcus pneumoniae) son más virulentas: por eso la cápsula es un factor de virulencia clave en microbiología clínica."
+    ]
+  },
+  pared: {
+    nombre: "Pared celular (peptidoglucano)", color: "#d9a441",
+    queEs: "Una malla rígida de peptidoglucano (mureina): cadenas de azúcares (NAG y NAM) unidas por puentes de péptidos. Gruesa en grampositivas, fina pero con membrana externa en gramnegativas.",
+    funcion: "Da forma a la bacteria y la protege de estallar por la presión osmótica interna (la bacteria vive 'hinchada' como un globo).",
+    como: "Enzimas llamadas transpeptidasas (las proteínas de unión a penicilina, PBP) cruzan y entrelazan los puentes peptídicos, construyendo y reparando continuamente la malla.",
+    medicamento: [
+      "Betalactámicos (penicilinas, cefalosporinas, carbapenémicos): imitan el extremo del péptido y bloquean irreversiblemente las transpeptidasas; la pared queda defectuosa y la bacteria estalla (efecto bactericida).",
+      "Vancomicina: se une al dípéptido D-Ala-D-Ala e impide la construcción de la pared; reserva frente a grampositivos resistentes (SARM).",
+      "Bacitracina y fosfomicina: bloquean pasos anteriores de la síntesis del peptidoglucano.",
+      "Nuestras células NO tienen pared: de ahí la gran seguridad de estos antibióticos."
+    ]
+  },
+  "membrana-b": {
+    nombre: "Membrana plasmática bacteriana", color: "#c17c5b",
+    queEs: "Una bicapa fosfolipídica bajo la pared, con proteínas de transporte y enzimas. En gramnegativas existe además una membrana externa con lipopolisacárido (LPS, la endotoxina).",
+    funcion: "Regula el paso de sustancias, genera el gradiente de protones para fabricar ATP (las bacterias no tienen mitocondrias: respiran en su membrana) y participa en la síntesis de la pared.",
+    como: "Sus cadenas transportadoras de electrones bombean protones hacia afuera; al reingresar por la ATP sintasa de membrana se produce ATP, igual que en la cresta mitocondrial.",
+    medicamento: [
+      "Polimixinas (colistina, polimixina B): actúan como detergentes que desestructuran la membrana externa y la plasmática de gramnegativos; se reservan para infecciones multirresistentes por su nefrotoxicidad.",
+      "Daptomicina: se inserta en la membrana de grampositivos y la despolariza.",
+      "Antisépticos como la clorhexidina también dañan membranas bacterianas."
+    ]
+  },
+  "citoplasma-b": {
+    nombre: "Citoplasma bacteriano", color: "#f1ead9",
+    queEs: "El interior de la bacteria: una solución densa con el nucleoide, plásmidos, ribosomas y todas las enzimas metabólicas, sin compartimentos membranosos.",
+    funcion: "Aquí ocurren la glucólisis, la síntesis de folato, la replicación del ADN y el resto del metabolismo bacteriano.",
+    como: "Las bacterias fabrican su propio ácido fólico (folato) a partir de PABA mediante las enzimas dihidropteroato sintasa y dihidrofolato reductasa; el folato es imprescindible para sintetizar nucleótidos y dividirse.",
+    medicamento: [
+      "Sulfonamidas (sulfametoxazol): imitan el PABA y bloquean la dihidropteroato sintasa.",
+      "Trimetoprim: bloquea el paso siguiente, la dihidrofolato reductasa bacteriana.",
+      "La combinación cotrimoxazol (sulfametoxazol + trimetoprim) bloquea la vía en dos puntos: sinergia antibacteriana.",
+      "Los humanos no sintetizamos folato (lo tomamos de la dieta), por eso esta diana es selectiva."
+    ]
+  },
+  nucleoide: {
+    nombre: "Nucleoide (ADN circular)", color: "#c17c5b",
+    queEs: "La región del citoplasma donde se concentra el cromosoma bacteriano: un único ADN circular de doble cadena, superenrollado, sin membrana que lo separe.",
+    funcion: "Contiene todos los genes esenciales de la bacteria; se replica antes de cada fisión binaria y se transcribe para fabricar proteínas.",
+    como: "La ADN girasa (topoisomerasa II) introduce superenrollamientos negativos para compactar el cromosoma y aliviar la tensión que se genera al abrir la doble hélice durante la replicación; la topoisomerasa IV separa los cromosomas hijos.",
+    medicamento: [
+      "Fluoroquinolonas (ciprofloxacino, levofloxacino, moxifloxacino): inhiben la ADN girasa y la topoisomerasa IV; el ADN se rompe durante la replicación y la bacteria muere.",
+      "Metronidazol: se activa solo en bacterias anaerobias y parásitos anaerobios, generando radicales que fragmentan el ADN.",
+      "Rifampicina: bloquea la ARN polimerasa bacteriana (transcripción), pilar del tratamiento de la tuberculosis."
+    ]
+  },
+  plasmidos: {
+    nombre: "Plásmidos", color: "#d9a441",
+    queEs: "Pequeños anillos de ADN extracromosómico que se replican de forma independiente. Una bacteria puede tener varios e intercambiarlos con otras.",
+    funcion: "Llevan genes accesorios: factores de virulencia, utilidad metabólica… y, sobre todo, genes de RESISTENCIA a antibióticos.",
+    como: "Se transfieren entre bacterias por conjugación (a través de los pili), transformación o transducción: así, la resistencia viaja de una bacteria a otra incluso entre especies distintas.",
+    medicamento: [
+      "No son diana directa de fármacos, pero son el mayor problema de la terapia antimicrobiana: los plásmidos R llevan genes de resistencia (betalactamasas como las BLEE, carbapenemasas).",
+      "Por eso es crucial usar antibióticos solo cuando están indicados y completar los tratamientos: cada uso innecesario selecciona bacterias portadoras de plásmidos de resistencia.",
+      "El antibiograma del laboratorio detecta estas resistencias para elegir el antibiótico correcto."
+    ]
+  },
+  ribosomas70: {
+    nombre: "Ribosomas 70S", color: "#8a6a20",
+    queEs: "Las fábricas de proteínas de la bacteria: dos subunidades (50S + 30S) que juntas forman el ribosoma 70S, distinto del 80S eucariota.",
+    funcion: "Traducen el ARNm bacteriano para fabricar todas sus proteínas, imprescindibles para crecer y dividirse.",
+    como: "La subunidad 30S lee y verifica el código del ARNm; la 50S cataliza la formación de los enlaces peptídicos. Ambas subunidades son dianas de antibióticos distintos.",
+    medicamento: [
+      "Subunidad 50S: macrólidos (eritromicina, azitromicina, claritromicina) bloquean el túnel de salida de la proteína; cloranfenicol y linezolid bloquean la peptidil-transferasa.",
+      "Subunidad 30S: tetraciclinas (doxiciclina) impiden la unión del ARNt; aminoglucósidos (gentamicina, amikacina) provocan errores de lectura del ARNm (efecto bactericida).",
+      "Nuestros ribosomas citosólicos son 80S: apenas se ven afectados. Ojo: nuestras mitocondrias tienen ribosomas tipo 70S, lo que explica parte de la toxicidad de estos fármacos."
+    ]
+  },
+  flagelo: {
+    nombre: "Flagelo", color: "#8d6e63",
+    queEs: "Un largo filamento proteico (flagelina) que sale de la superficie bacteriana y rota como una hélice, impulsado por un motor molecular en la membrana.",
+    funcion: "Da movilidad a la bacteria: le permite nadar hacia nutrientes o alejarse de sustancias dañinas (quimiotaxis).",
+    como: "Un motor basal proteico usa el flujo de protones a través de la membrana para hacer girar el flagelo hasta cientos de vueltas por segundo, propulsando la bacteria.",
+    medicamento: [
+      "No es diana de antibióticos, pero la movilidad es un factor de virulencia (por ejemplo, en infecciones urinarias por Proteus).",
+      "La flagelina es muy antigénica: el laboratorio la usa para identificar especies (antígenos H en Salmonella)."
+    ]
+  },
+  pili: {
+    nombre: "Pili y fimbrias", color: "#a9bd9f",
+    queEs: "Cortos filamentos proteicos que recubren la superficie bacteriana. Las fimbrias son para adherirse; el pili sexual, más largo, conecta dos bacterias.",
+    funcion: "Las fimbrias fijan la bacteria a tejidos (uroepitelio, mucosas) y a superficies inertes; el pili sexual permite la conjugación: transferencia de plásmidos entre bacterias.",
+    como: "Las fimbrias terminan en adhesinas que reconocen azúcares concretos de nuestras células, como una llave en su cerradura. En la conjugación, el pili acerca a las bacterias y el plásmido pasa de una a otra.",
+    medicamento: [
+      "Diana indirecta: por los pili viajan los plásmidos de resistencia durante la conjugación, difundiendo la resistencia antibiótica.",
+      "Estrategia en investigación: bloquear las adhesinas de las fimbrias (antiadhesivos, como la D-manosa frente a E. coli urinaria) para impedir la infección sin matar a la bacteria, reduciendo la presión selectiva de resistencia."
+    ]
+  }
+};
+</script>
+<script>
+"use strict";
+
+/* ============================================================
+   SECCIÓN 6 · Datos de la célula vegetal
+============================================================ */
+const VEGETAL = {
+  "pared-v": {
+    nombre: "Pared celular de celulosa", color: "#6b8f71",
+    queEs: "Una capa rígida externa a la membrana, hecha de microfibrillas de celulosa (un polisacárido de glucosa) embebidas en hemicelulosa y pectina.",
+    funcion: "Da forma fija a la célula, la protege mecánicamente y resiste la presión de turgor (el empuje del agua que entra en la vacuola).",
+    como: "La celulosa se sintetiza en la membrana por complejos enzimáticos que van depositando las microfibrillas en capas orientadas, como fibras de refuerzo en un hormigón.",
+    farmacia: "La celulosa vegetal es excipiente farmacéutico (celulosa microcristalina en comprimidos) y los derivados (hipromelosa) forman cápsulas vegetales. El ser humano no digiere celulosa: es la fibra dietética."
+  },
+  "membrana-v": {
+    nombre: "Membrana plasmática", color: "#c17c5b",
+    queEs: "Bicapa fosfolipídica con proteínas, situada justo por dentro de la pared celular. Igual en esencia a la de la célula animal.",
+    funcion: "Controla el intercambio de agua, iones y nutrientes; regula la presión de turgor junto con la vacuola.",
+    como: "Canales acuaporinos dejan pasar agua; bombas de protones generan gradientes que arrastran nutrientes hacia adentro (cotransporte).",
+    farmacia: "Las acuaporinas vegetales inspiraron el estudio de las humanas (AQP), implicadas en el balance hídrico renal y diana de investigación en edemas e insuficiencia cardíaca."
+  },
+  cloroplastos: {
+    nombre: "Cloroplastos", color: "#8fae7f",
+    queEs: "Organelos verdes de doble membrana con sacos internos apilados (tilacoides y granas) que contienen clorofila. Tienen ADN propio, herencia de su origen bacteriano (endosimbiosis).",
+    funcion: "Realizan la fotosíntesis: convierten luz, agua y CO₂ en glucosa y oxígeno. También sintetizan aminoácidos, ácidos grasos y muchos metabolitos secundarios.",
+    como: "En los tilacoides, la luz excita la clorofila y genera ATP y NADPH (fase luminosa); en el estroma, el ciclo de Calvin fija el CO₂ en azúcares usando esa energía (fase oscura).",
+    farmacia: "Muchos metabolitos de los cloroplastos son fitoquímicos bioactivos. Además, la clorofila y sus derivados se investigan en fototerapia y como colorantes naturales en formulaciones."
+  },
+  vacuola: {
+    nombre: "Vacuola central", color: "#7ba3b5",
+    queEs: "Una enorme vesícula rodeada por una membrana llamada tonoplasto, que puede ocupar el 80–90 % del volumen celular. Contiene agua, iones, pigmentos y metabolitos.",
+    funcion: "Mantiene la presión de turgor (la rigidez de la planta), almacena nutrientes y pigmentos, y acumula metabolitos secundarios y sustancias de defensa.",
+    como: "El tonoplasto bombea iones hacia el interior; el agua entra por ósmosis e infla la vacuola, presionando el citoplasma contra la pared: así se sostiene la planta sin esqueleto.",
+    farmacia: "¡La vacuola es el almacén de la farmacia natural! Allí se acumulan alcaloides (morfina, quinina, atropina), glucósidos cardiacos (digoxina) y taninos: los metabolitos secundarios que dieron origen a buena parte de los medicamentos."
+  },
+  "nucleo-v": {
+    nombre: "Núcleo", color: "#6b8f71",
+    queEs: "Esfera de doble membrana que contiene el ADN de la célula vegetal, desplazado hacia un lateral por la gran vacuola central.",
+    funcion: "Guarda la información genética y controla la expresión génica, igual que en la célula animal.",
+    como: "Transcribe el ADN a ARNm, que sale por los poros nucleares hacia los ribosomas para traducirse en proteínas.",
+    farmacia: "La ingeniería genética de plantas (edición con CRISPR) busca aumentar la producción de metabolitos farmacéuticos o fabricar biofármacos en plantas ('farmaceutización molecular')."
+  },
+  "mitocondria-v": {
+    nombre: "Mitocondria", color: "#e8b04b",
+    queEs: "Organelo de doble membrana con crestas internas, idéntico en función al de la célula animal.",
+    funcion: "Produce ATP por respiración aeróbica, usando la glucosa que fabricaron los cloroplastos. La planta también respira, de día y de noche.",
+    como: "Ciclo de Krebs en la matriz y cadena transportadora de electrones con ATP sintasa en la membrana interna (fosforilación oxidativa).",
+    farmacia: "Las plantas medicinales combinan fotosíntesis y respiración para producir sus metabolitos; comprender su bioenergética ayuda a optimizar cultivos de plantas productoras de fármacos."
+  },
+  "rer-v": {
+    nombre: "Retículo endoplásmico rugoso", color: "#d9a441",
+    queEs: "Red de cisternas membranosas cubiertas de ribosomas, continua con la envoltura nuclear.",
+    funcion: "Sintetiza y pliega proteínas de secreción, de membrana y de las vacuolas.",
+    como: "Ribosomas unidos traducen ARNm e introducen la proteína al interior, donde se pliega y comienza su glicosilación.",
+    farmacia: "Las plantas transgénicas que producen anticuerpos o vacunas comestibles dependen de su RER para fabricar proteínas complejas: una vía de producción de biofármacos de bajo costo."
+  },
+  "golgi-v": {
+    nombre: "Aparato de Golgi", color: "#6b8f71",
+    queEs: "Pila de cisternas membranosas que recibe, modifica y distribuye proteínas y polisacáridos.",
+    funcion: "Completa la glicosilación de proteínas y sintetiza la hemicelulosa y la pectina de la pared celular.",
+    como: "Sus enzimas modifican azúcares y empaquetan el material en vesículas que se fusionan con la membrana para construir la pared (muy activo en células en crecimiento).",
+    farmacia: "Los polisacáridos del Golgi vegetal (pectinas, gomas) se usan como excipientes, espesantes y geles en formulaciones farmacéuticas."
+  },
+  plasmodesmos: {
+    nombre: "Plasmodesmos", color: "#a2603f",
+    queEs: "Canales citoplasmáticos que atraviesan las paredes de células vegetales vecinas, conectando sus citoplasmas.",
+    funcion: "Permiten el paso directo de agua, nutrientes, señales y hasta ARN y proteínas entre células: la planta funciona como un sincitio comunicado.",
+    como: "Un tubo de retículo endoplásmico (desmotúbulo) cruza el canal; el espacio entre él y la membrana del canal deja pasar moléculas pequeñas, regulado por anillos de calosa.",
+    farmacia: "Los virus vegetales secuestran los plasmodesmos para diseminarse; entender este transporte interesa en la producción de fármacos en plantas y en agricultura (menos pesticidas = materias primas más limpias)."
+  },
+  "citoplasma-v": {
+    nombre: "Citoplasma", color: "#eef0e2",
+    queEs: "El medio interno de la célula vegetal, reducido a una fina capa contra la pared por culpa de la enorme vacuola central.",
+    funcion: "Escenario de la glucólisis y de muchas rutas metabólicas, incluida la síntesis inicial de numerosos metabolitos secundarios.",
+    como: "Enzimas citosólicas transforman los azúcares de la fotosíntesis en precursores de alcaloides, terpenos y fenoles, que luego se almacenan en la vacuola.",
+    farmacia: "Las rutas citosólicas de síntesis de terpenos conducen al paclitaxel (Taxol) y al ácido acetilsalicílico natural del sauce: bioquímica vegetal convertida en medicina."
+  }
+};
+
+/* ============================================================
+   SIMULACIONES ANIMADAS EN CANVAS (motor + definiciones)
+============================================================ */
+const SIM_PAL = {
+  crema: "#faf7f2", crema2: "#f3ede3", blanco: "#fffdf9",
+  salvia: "#6b8f71", salviaOsc: "#4f6f56", salviaClaro: "#e3ece2",
+  terracota: "#c17c5b", terracotaOsc: "#a2603f",
+  ambar: "#d9a441", ambarOsc: "#b5822a",
+  texto: "#2e2a26", suave: "#5c554d", borde: "#e4dccf",
+  agua: "#7ba3b5", gris: "#b9b2a6"
+};
+
+function circ(ctx, x, y, r, c){
+  ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+}
+function txt(ctx, s, x, y, c, align){
+  ctx.fillStyle = c || SIM_PAL.suave;
+  ctx.font = "10px system-ui, sans-serif";
+  ctx.textAlign = align || "center";
+  ctx.fillText(s, x, y);
+}
+function rrectPath(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function bicapa(ctx, w, y1, y2){
+  for(let x = 14; x < w - 8; x += 16){
+    circ(ctx, x, y1, 4, SIM_PAL.terracota);
+    ctx.strokeStyle = SIM_PAL.terracotaOsc; ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(x - 2, y1 + 4); ctx.lineTo(x - 3, y1 + 14);
+    ctx.moveTo(x + 2, y1 + 4); ctx.lineTo(x + 3, y1 + 14);
+    ctx.stroke();
+    circ(ctx, x, y2, 4, SIM_PAL.terracota);
+    ctx.beginPath();
+    ctx.moveTo(x - 2, y2 - 4); ctx.lineTo(x - 3, y2 - 14);
+    ctx.moveTo(x + 2, y2 - 4); ctx.lineTo(x + 3, y2 - 14);
+    ctx.stroke();
+  }
+}
+
+const SIMS = {
+  /* ---------- CÉLULA ANIMAL ---------- */
+  membrana: {
+    titulo: "Transporte a través de la bicapa",
+    modos: [
+      { id: "difusion", label: "Difusión simple" },
+      { id: "facilitada", label: "Difusión facilitada" },
+      { id: "activo", label: "Transporte activo" }
+    ],
+    init: function(st, modo, w, h){
+      st.parts = [];
+      const n = modo === "activo" ? 26 : 34;
+      for(let i = 0; i < n; i++){
+        st.parts.push({
+          x: 16 + Math.random() * (w - 32),
+          y: modo === "activo" ? (14 + Math.random() * 56) : (14 + Math.random() * (h - 28)),
+          vx: 0, vy: 0
+        });
+      }
+      st.pumpT = 0; st.capt = null; st.atp = 0;
+    },
+    draw: function(ctx, st, w, h, dt, modo){
+      const y1 = 88, y2 = 116, chanX = w / 2;
+      txt(ctx, "Exterior", 14, 16, SIM_PAL.suave, "left");
+      txt(ctx, "Interior", 14, h - 8, SIM_PAL.suave, "left");
+      bicapa(ctx, w, y1, y2);
+      if(modo === "facilitada"){
+        ctx.fillStyle = SIM_PAL.salvia;
+        rrectPath(ctx, chanX - 17, y1 - 6, 11, 40, 5); ctx.fill();
+        rrectPath(ctx, chanX + 6, y1 - 6, 11, 40, 5); ctx.fill();
+        txt(ctx, "canal proteico", chanX, y1 - 12, SIM_PAL.salviaOsc);
+      }
+      if(modo === "activo"){
+        ctx.fillStyle = SIM_PAL.salvia;
+        rrectPath(ctx, chanX - 18, y1 - 8, 36, 46, 9); ctx.fill();
+        ctx.fillStyle = SIM_PAL.crema;
+        rrectPath(ctx, chanX - 8, y1 + 8, 16, 16, 6); ctx.fill();
+        txt(ctx, "bomba (ATPasa)", chanX, y1 - 14, SIM_PAL.salviaOsc);
+      }
+      st.parts.forEach(function(p){
+        if(st.capt === p) return;
+        p.vx += (Math.random() - 0.5) * 160 * dt;
+        p.vy += (Math.random() - 0.5) * 160 * dt;
+        p.vx *= 0.96; p.vy *= 0.96;
+        const py0 = p.y;
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        if(p.x < 8){ p.x = 8; p.vx *= -1; }
+        if(p.x > w - 8){ p.x = w - 8; p.vx *= -1; }
+        if(p.y < 8){ p.y = 8; p.vy *= -1; }
+        if(p.y > h - 8){ p.y = h - 8; p.vy *= -1; }
+        const enBanda = p.y > y1 - 5 && p.y < y2 + 5;
+        if(enBanda && modo !== "difusion"){
+          const libre = modo === "facilitada" && Math.abs(p.x - chanX) < 12;
+          if(!libre){ p.y = py0; p.vy *= -1; }
+        }
+      });
+      if(modo === "activo"){
+        st.pumpT -= dt; st.atp = Math.max(0, st.atp - dt);
+        if(!st.capt && st.pumpT <= 0){
+          let mejor = null, md = 1e9;
+          st.parts.forEach(function(p){
+            if(p.y > y2 + 6){
+              const d = Math.abs(p.x - chanX);
+              if(d < md){ md = d; mejor = p; }
+            }
+          });
+          if(mejor){ st.capt = { p: mejor, t: 0, x0: mejor.x, y0: mejor.y }; st.atp = 0.9; }
+          st.pumpT = 1.3;
+        }
+        if(st.capt){
+          st.capt.t += dt / 0.9;
+          const c = st.capt;
+          if(c.t >= 1){ c.p.x = chanX; c.p.y = y1 - 14; c.p.vy = -30; st.capt = null; }
+          else{
+            c.p.x = c.x0 + (chanX - c.x0) * Math.min(1, c.t * 2);
+            c.p.y = c.y0 + (y1 - 14 - c.y0) * c.t;
+          }
+        }
+        if(st.atp > 0){
+          ctx.globalAlpha = Math.min(1, st.atp * 1.6);
+          txt(ctx, "ATP → ADP", chanX + 44, y1 + 16, SIM_PAL.ambarOsc);
+          ctx.globalAlpha = 1;
+        }
+        txt(ctx, "contra el gradiente", w - 14, 16, SIM_PAL.terracotaOsc, "right");
+      }
+      st.parts.forEach(function(p){ circ(ctx, p.x, p.y, 3.5, SIM_PAL.ambarOsc); });
+      if(modo === "difusion") txt(ctx, "de mayor a menor concentración", w - 14, 16, SIM_PAL.suave, "right");
+    }
+  },
+
+  nucleo: {
+    titulo: "Transcripción: del ADN al ARNm",
+    init: function(st){ st.t = 0; },
+    draw: function(ctx, st, w, h, dt){
+      st.t += dt * 0.22;
+      if(st.t > 1.4) st.t = 0;
+      const cx = w * 0.32, cy = h / 2, R = 62;
+      ctx.strokeStyle = SIM_PAL.salvia; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0.55, 5.35); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, R - 6, 0.55, 5.35); ctx.stroke();
+      circ(ctx, cx + R - 2, cy + 12, 5, SIM_PAL.ambar);
+      txt(ctx, "poro nuclear", cx + R + 6, cy + 32, SIM_PAL.ambarOsc);
+      // doble hélice
+      ctx.lineWidth = 2;
+      for(let k = 0; k < 2; k++){
+        ctx.strokeStyle = SIM_PAL.terracota;
+        ctx.beginPath();
+        for(let x = -38; x <= 38; x += 3){
+          const y = cy + Math.sin((x + k * 18) / 8) * 9;
+          if(x === -38) ctx.moveTo(cx + x, y); else ctx.lineTo(cx + x, y);
+        }
+        ctx.stroke();
+      }
+      ctx.strokeStyle = SIM_PAL.terracotaOsc; ctx.lineWidth = 1;
+      for(let x = -33; x <= 33; x += 9){
+        ctx.beginPath();
+        ctx.moveTo(cx + x, cy + Math.sin(x / 8) * 9);
+        ctx.lineTo(cx + x, cy + Math.sin((x + 18) / 8) * 9);
+        ctx.stroke();
+      }
+      txt(ctx, "ADN", cx, cy + 36, SIM_PAL.terracotaOsc);
+      // ARNm viajando hacia el poro
+      const tt = Math.min(st.t, 1);
+      const p0 = { x: cx + 26, y: cy - 14 }, p1 = { x: cx + R - 2, y: cy + 12 }, p2 = { x: w - 26, y: cy + 12 };
+      function camino(u){
+        if(u < 0.45){ const v = u / 0.45; return { x: p0.x + (p1.x - p0.x) * v, y: p0.y + (p1.y - p0.y) * v }; }
+        const v = (u - 0.45) / 0.55; return { x: p1.x + (p2.x - p1.x) * v, y: p1.y + (p2.y - p1.y) * v };
+      }
+      for(let i = 0; i < 9; i++){
+        const u = tt - i * 0.035;
+        if(u < 0) break;
+        const q = camino(u);
+        circ(ctx, q.x, q.y, 3, SIM_PAL.salvia);
+      }
+      if(tt > 0.12){
+        const q = camino(Math.max(0, tt - 0.1));
+        txt(ctx, "ARNm", q.x, q.y - 10, SIM_PAL.salviaOsc);
+      }
+      txt(ctx, "envoltura nuclear", cx - R + 6, cy - R - 8, SIM_PAL.salviaOsc, "left");
+    }
+  },
+
+  rer: {
+    titulo: "Síntesis y plegado de proteínas",
+    init: function(st){ st.t = 0; },
+    draw: function(ctx, st, w, h, dt){
+      st.t += dt; if(st.t > 6.5) st.t = 0;
+      const y1 = 78, y2 = 126;
+      ctx.strokeStyle = SIM_PAL.ambar; ctx.lineWidth = 3;
+      [y1, y2].forEach(function(y){
+        ctx.beginPath();
+        for(let x = 10; x <= w - 10; x += 6){
+          const yy = y + Math.sin(x / 22) * 5;
+          if(x === 10) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+        }
+        ctx.stroke();
+      });
+      for(let x = 32; x < w - 20; x += 46){
+        circ(ctx, x, y1 + Math.sin(x / 22) * 5 - 8, 6, SIM_PAL.ambarOsc);
+      }
+      txt(ctx, "ribosomas unidos", 16, 44, SIM_PAL.ambarOsc, "left");
+      const n = Math.min(15, Math.floor(st.t * 3));
+      for(let i = 0; i < n; i++){
+        const px = 42 + i * ((w - 96) / 14);
+        const py = 102 + Math.sin(i * 1.25 + st.t * 2) * 8;
+        circ(ctx, px, py, 3.5, SIM_PAL.salvia);
+      }
+      txt(ctx, "proteína plegándose en el lumen", w / 2, 152, SIM_PAL.salviaOsc);
+      txt(ctx, "cisterna del RER", w - 16, 44, SIM_PAL.ambarOsc, "right");
+    }
+  },
+
+  rel: {
+    titulo: "Detoxificación en los túbulos",
+    init: function(st){ st.parts = []; st.spawn = 0; },
+    draw: function(ctx, st, w, h, dt){
+      ctx.strokeStyle = SIM_PAL.terracota; ctx.lineWidth = 10; ctx.lineCap = "round";
+      ctx.globalAlpha = 0.3;
+      [58, 102, 146].forEach(function(y, k){
+        ctx.beginPath();
+        for(let x = 10; x <= w - 10; x += 8){
+          const yy = y + Math.sin(x / 26 + k * 2) * 10;
+          if(x === 10) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+        }
+        ctx.stroke();
+      });
+      ctx.globalAlpha = 1;
+      st.spawn -= dt;
+      if(st.spawn <= 0){ st.parts.push({ x: 12, k: Math.floor(Math.random() * 3) }); st.spawn = 0.8; }
+      st.parts.forEach(function(p){
+        p.x += dt * 55;
+        p.y = [58, 102, 146][p.k] + Math.sin(p.x / 26 + p.k * 2) * 10;
+      });
+      st.parts = st.parts.filter(function(p){ return p.x < w - 8; });
+      st.parts.forEach(function(p){
+        circ(ctx, p.x, p.y, 5, p.x > w * 0.55 ? SIM_PAL.salvia : SIM_PAL.ambarOsc);
+      });
+      txt(ctx, "tóxico / fármaco", 16, 26, SIM_PAL.ambarOsc, "left");
+      txt(ctx, "detoxificado", w - 14, 26, SIM_PAL.salviaOsc, "right");
+      txt(ctx, "enzimas citocromo P450", w / 2, h - 10, SIM_PAL.suave);
+    }
+  },
+
+  golgi: {
+    titulo: "Procesamiento y envío de vesículas",
+    init: function(st){ st.ves = []; st.spawn = 0; },
+    draw: function(ctx, st, w, h, dt){
+      const cx = w / 2, cy = h / 2;
+      ctx.strokeStyle = SIM_PAL.salvia; ctx.lineWidth = 7; ctx.lineCap = "round";
+      for(let i = 0; i < 4; i++){
+        ctx.beginPath();
+        ctx.arc(cx, cy - 34 + i * 22, 64, Math.PI * 1.12, Math.PI * 1.88);
+        ctx.stroke();
+      }
+      txt(ctx, "cara cis", 16, 26, SIM_PAL.suave, "left");
+      txt(ctx, "cara trans", w - 16, 26, SIM_PAL.suave, "right");
+      st.spawn -= dt;
+      if(st.spawn <= 0){ st.ves.push({ x: 16 }); st.spawn = 1.4; }
+      const cols = [SIM_PAL.ambar, "#cfa54f", "#9f9a55", SIM_PAL.salvia];
+      st.ves.forEach(function(v){
+        v.x += dt * 50;
+        v.c = Math.max(0, Math.min(3, Math.floor((v.x - (cx - 70)) / 46)));
+      });
+      st.ves = st.ves.filter(function(v){ return v.x < w - 6; });
+      st.ves.forEach(function(v){
+        const y = cy + Math.sin(v.x / 40) * 4;
+        circ(ctx, v.x, y, 7, cols[v.c]);
+        circ(ctx, v.x, y, 2.5, SIM_PAL.crema);
+      });
+      txt(ctx, "llegan del RE", 16, h - 12, SIM_PAL.suave, "left");
+      txt(ctx, "secreción", w - 16, h - 12, SIM_PAL.salviaOsc, "right");
+    }
+  },
+
+  mitocondria: {
+    titulo: "Cadena de electrones y ATP sintasa",
+    init: function(st){ st.e = []; st.hp = []; st.rot = 0; st.atp = []; },
+    draw: function(ctx, st, w, h, dt){
+      const my = 118, ax = w - 52;
+      ctx.strokeStyle = SIM_PAL.ambar; ctx.lineWidth = 3;
+      rrectPath(ctx, 8, 14, w - 16, h - 28, 50); ctx.stroke();
+      txt(ctx, "espacio intermembrana", w / 2, 34, SIM_PAL.suave);
+      txt(ctx, "matriz", w / 2, h - 14, SIM_PAL.suave);
+      ctx.strokeStyle = SIM_PAL.ambarOsc; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(16, my); ctx.lineTo(w - 16, my); ctx.stroke();
+      const cw = (w - 130) / 4;
+      for(let i = 0; i < 4; i++){
+        const x = 40 + i * cw;
+        ctx.fillStyle = SIM_PAL.terracota;
+        rrectPath(ctx, x, my - 20, 26, 40, 8); ctx.fill();
+        txt(ctx, ["I", "II", "III", "IV"][i], x + 13, my + 6, "#fffdf9");
+      }
+      // electrones
+      if(Math.random() < dt * 6) st.e.push({ u: 0 });
+      st.e.forEach(function(e){ e.u += dt * 0.32; });
+      st.e = st.e.filter(function(e){ return e.u < 1; });
+      st.e.forEach(function(e){
+        circ(ctx, 53 + e.u * (w - 140), my - 27 + Math.sin(e.u * 22) * 3, 3, SIM_PAL.ambar);
+      });
+      txt(ctx, "e⁻", 26, my - 30, SIM_PAL.ambarOsc, "left");
+      // protones bombeados arriba
+      if(Math.random() < dt * 7 && st.hp.length < 44){
+        st.hp.push({ x: 46 + Math.random() * (w - 180), y: my - 8, f: 0 });
+      }
+      const quedan = [];
+      st.hp.forEach(function(p){
+        if(p.f === 0){
+          p.y -= 20 * dt;
+          if(p.y <= 46){ p.y = 46; if(Math.random() < dt * 1.1) p.f = 1; }
+          quedan.push(p);
+        } else {
+          const dx = ax - p.x, dy = (my - 26) - p.y, d = Math.hypot(dx, dy);
+          if(d < 7){ st.atp.push({ x: ax, y: my + 22, life: 1 }); }
+          else { p.x += dx / d * 70 * dt; p.y += dy / d * 70 * dt; quedan.push(p); }
+        }
+      });
+      st.hp = quedan;
+      st.hp.forEach(function(p){ circ(ctx, p.x, p.y, 2.6, SIM_PAL.terracotaOsc); });
+      txt(ctx, "H⁺", 26, 50, SIM_PAL.terracotaOsc, "left");
+      // ATP sintasa girando
+      st.rot += dt * (2 + st.hp.length * 0.06);
+      ctx.fillStyle = SIM_PAL.salvia;
+      rrectPath(ctx, ax - 9, my - 14, 18, 28, 4); ctx.fill();
+      circ(ctx, ax, my - 27, 14, SIM_PAL.salvia);
+      ctx.strokeStyle = SIM_PAL.crema; ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(ax, my - 27);
+      ctx.lineTo(ax + Math.cos(st.rot) * 11, my - 27 + Math.sin(st.rot) * 11);
+      ctx.stroke();
+      txt(ctx, "ATP sintasa", ax, my - 48, SIM_PAL.salviaOsc);
+      st.atp.forEach(function(a){ a.y += 26 * dt; a.life -= dt * 0.5; });
+      st.atp = st.atp.filter(function(a){ return a.life > 0 && a.y < h - 18; });
+      st.atp.forEach(function(a){
+        ctx.globalAlpha = Math.max(0, a.life);
+        txt(ctx, "ATP", a.x, a.y, SIM_PAL.ambarOsc);
+        ctx.globalAlpha = 1;
+      });
+    }
+  },
+
+  lisosoma: {
+    titulo: "Digestión intracelular",
+    init: function(st){ st.fase = 0; st.t = 0; st.px = 20; st.frags = []; },
+    draw: function(ctx, st, w, h, dt){
+      st.t += dt;
+      const cx = w * 0.62, cy = h / 2, R = 52;
+      circ(ctx, cx, cy, R, "rgba(193,124,91,.22)");
+      ctx.strokeStyle = SIM_PAL.terracota; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.stroke();
+      for(let i = 0; i < 8; i++){
+        const a = i / 8 * 6.2832 + st.t * 0.5;
+        circ(ctx, cx + Math.cos(a) * R * 0.55, cy + Math.sin(a) * R * 0.55, 3, SIM_PAL.terracotaOsc);
+      }
+      txt(ctx, "enzimas hidrolíticas", cx, cy + R + 16, SIM_PAL.terracotaOsc);
+      txt(ctx, "pH ≈ 4,8", cx, cy - R - 8, SIM_PAL.suave);
+      if(st.fase === 0){
+        st.px += dt * 45;
+        circ(ctx, st.px, cy, 14, SIM_PAL.ambarOsc);
+        txt(ctx, "material a degradar", Math.min(Math.max(st.px, 60), w - 60), cy - 26, SIM_PAL.ambarOsc);
+        if(st.px >= cx){ st.fase = 1; st.t = 0; }
+      } else if(st.fase === 1){
+        const r = Math.max(0, 14 - st.t * 11);
+        if(r > 0.5) circ(ctx, cx, cy, r, SIM_PAL.ambarOsc);
+        if(st.t > 1.1){
+          st.fase = 2; st.t = 0; st.frags = [];
+          for(let i = 0; i < 7; i++){
+            const a = Math.random() * 6.2832;
+            st.frags.push({ x: cx, y: cy, vx: Math.cos(a) * 42, vy: Math.sin(a) * 42, life: 1 });
+          }
+        }
+      } else {
+        st.frags.forEach(function(f){
+          f.x += f.vx * dt; f.y += f.vy * dt; f.life -= dt * 0.7;
+          ctx.globalAlpha = Math.max(0, f.life);
+          circ(ctx, f.x, f.y, 3, SIM_PAL.ambarOsc);
+          ctx.globalAlpha = 1;
+        });
+        txt(ctx, "fragmentos reutilizables", cx, 20, SIM_PAL.suave);
+        if(st.t > 1.6){ st.fase = 0; st.px = 20; st.t = 0; }
+      }
+    }
+  },
+
+  peroxisoma: {
+    titulo: "Neutralización del peróxido (catalasa)",
+    init: function(st){ st.ins = []; st.outs = []; st.spawn = 0; },
+    draw: function(ctx, st, w, h, dt){
+      const cx = w / 2, cy = h / 2, R = 55;
+      circ(ctx, cx, cy, R, "rgba(169,189,159,.3)");
+      ctx.strokeStyle = SIM_PAL.salvia; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.stroke();
+      txt(ctx, "catalasa", cx, cy + R + 16, SIM_PAL.salviaOsc);
+      st.spawn -= dt;
+      if(st.spawn <= 0){ st.ins.push({ x: 16, y: 44 + Math.random() * (h - 88) }); st.spawn = 1.1; }
+      st.ins.forEach(function(p){ p.x += dt * 55; });
+      const nuevas = [];
+      st.ins.forEach(function(p){
+        if(p.x >= cx){
+          st.outs.push({ x: cx, y: cy, a: Math.random() * 1.4 - 0.7, tipo: "H2O", life: 1 });
+          st.outs.push({ x: cx, y: cy, a: Math.random() * 1.4 - 0.7, tipo: "O2", life: 1 });
+        } else nuevas.push(p);
+      });
+      st.ins = nuevas;
+      st.ins.forEach(function(p){
+        circ(ctx, p.x, p.y, 6, SIM_PAL.terracota);
+        txt(ctx, "H₂O₂", p.x, p.y - 11, SIM_PAL.terracotaOsc);
+      });
+      st.outs.forEach(function(o){ o.x += 60 * dt; o.y += o.a * 40 * dt; o.life -= dt * 0.25; });
+      st.outs = st.outs.filter(function(o){ return o.life > 0 && o.x < w - 10; });
+      st.outs.forEach(function(o){
+        ctx.globalAlpha = Math.max(0, o.life);
+        if(o.tipo === "H2O"){ circ(ctx, o.x, o.y, 5, SIM_PAL.agua); txt(ctx, "H₂O", o.x, o.y - 9, SIM_PAL.agua); }
+        else { circ(ctx, o.x, o.y, 3.5, SIM_PAL.ambar); txt(ctx, "O₂", o.x, o.y - 8, SIM_PAL.ambarOsc); }
+        ctx.globalAlpha = 1;
+      });
+      txt(ctx, "2 H₂O₂ → 2 H₂O + O₂", w / 2, 18, SIM_PAL.suave);
+    }
+  },
+
+  centrosoma: {
+    titulo: "Nucleación de microtúbulos",
+    init: function(st){
+      st.mts = [];
+      for(let i = 0; i < 10; i++){
+        st.mts.push({ a: i / 10 * 6.2832, len: Math.random() * 40, v: 20 + Math.random() * 22 });
+      }
+    },
+    draw: function(ctx, st, w, h, dt){
+      const cx = w / 2, cy = h / 2;
+      ctx.strokeStyle = SIM_PAL.salvia; ctx.lineWidth = 2.5;
+      st.mts.forEach(function(m){
+        m.len += m.v * dt;
+        if(m.len > 76 || Math.random() < dt * 0.15){
+          m.len = 6; m.v = 18 + Math.random() * 26; m.a = Math.random() * 6.2832;
+        }
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(m.a) * 17, cy + Math.sin(m.a) * 17);
+        ctx.lineTo(cx + Math.cos(m.a) * (17 + m.len), cy + Math.sin(m.a) * (17 + m.len));
+        ctx.stroke();
+      });
+      ctx.fillStyle = "#8d6e63";
+      rrectPath(ctx, cx - 15, cy - 5, 30, 10, 4); ctx.fill();
+      rrectPath(ctx, cx - 5, cy - 15, 10, 30, 4); ctx.fill();
+      txt(ctx, "centríolos", cx, cy + 36, SIM_PAL.suave);
+      txt(ctx, "microtúbulos (huso)", cx, 18, SIM_PAL.salviaOsc);
+    }
+  },
+
+  citoesqueleto: {
+    titulo: "Transporte sobre microtúbulos (kinesina)",
+    init: function(st){ st.x = 34; },
+    draw: function(ctx, st, w, h, dt){
+      const ry = 126;
+      ctx.strokeStyle = SIM_PAL.salvia; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(14, ry - 5); ctx.lineTo(w - 14, ry - 5); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(14, ry + 5); ctx.lineTo(w - 14, ry + 5); ctx.stroke();
+      ctx.lineWidth = 1.5;
+      for(let x = 22; x < w - 14; x += 18){
+        ctx.beginPath(); ctx.moveTo(x, ry - 5); ctx.lineTo(x, ry + 5); ctx.stroke();
+      }
+      txt(ctx, "microtúbulo", 16, ry + 24, SIM_PAL.salviaOsc, "left");
+      st.x += dt * 42; if(st.x > w - 30) st.x = 34;
+      const paso = Math.sin(st.x * 0.5) * 4;
+      ctx.strokeStyle = SIM_PAL.terracotaOsc; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(st.x - 4, ry - 5); ctx.lineTo(st.x - 2, ry - 18 + paso); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(st.x + 4, ry - 5); ctx.lineTo(st.x + 2, ry - 18 - paso); ctx.stroke();
+      circ(ctx, st.x, ry - 24, 5, SIM_PAL.terracotaOsc);
+      ctx.beginPath(); ctx.moveTo(st.x, ry - 29); ctx.lineTo(st.x, ry - 33); ctx.stroke();
+      circ(ctx, st.x, ry - 45, 12, SIM_PAL.ambar);
+      txt(ctx, "kinesina", st.x + 40, ry - 20, SIM_PAL.terracotaOsc, "left");
+      txt(ctx, "vesícula", st.x, ry - 63, SIM_PAL.ambarOsc);
+      txt(ctx, "usa ATP para 'caminar'", w - 16, 20, SIM_PAL.suave, "right");
+    }
+  },
+
+  ribosomas: {
+    titulo: "Traducción: del ARNm a la proteína",
+    init: function(st){ st.t = 0; },
+    draw: function(ctx, st, w, h, dt, modo){
+      st.t += dt;
+      const my = 132;
+      ctx.strokeStyle = SIM_PAL.terracota; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(14, my);
+      for(let x = 14; x <= w - 14; x += 8) ctx.lineTo(x, my + Math.sin(x / 10) * 3);
+      ctx.stroke();
+      txt(ctx, "ARNm", 16, my + 22, SIM_PAL.terracotaOsc, "left");
+      const bloq = modo === "antibiotico";
+      const maxX = bloq ? w * 0.42 : w - 90;
+      const rx = 60 + Math.min((st.t * 34) % (w - 130), maxX - 60);
+      const prog = (rx - 60) / (w - 150);
+      // cadena de aminoácidos
+      const n = Math.min(bloq ? 4 : 13, Math.floor(prog * 14));
+      for(let i = 0; i < n; i++){
+        circ(ctx, rx - 8 - i * 3, my - 28 - i * 6 + Math.sin(i) * 2, 3.2, SIM_PAL.salvia);
+      }
+      if(n > 2) txt(ctx, "cadena de aminoácidos", rx - 34, my - 28 - n * 6 - 6, SIM_PAL.salviaOsc);
+      // ribosoma
+      ctx.fillStyle = SIM_PAL.ambarOsc;
+      ctx.beginPath(); ctx.arc(rx, my - 5, 20, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = SIM_PAL.ambar;
+      ctx.beginPath(); ctx.arc(rx, my + 5, 12, 0, Math.PI); ctx.fill();
+      txt(ctx, "ribosoma", rx, my + 30, SIM_PAL.ambarOsc);
+      if(bloq){
+        circ(ctx, rx - 20, my - 22, 8, SIM_PAL.terracota);
+        txt(ctx, "macrólido tapando el túnel de salida", rx, 18, SIM_PAL.terracotaOsc);
+        txt(ctx, "¡traducción detenida!", rx, my + 46, SIM_PAL.terracotaOsc);
+      }
+    }
+  },
+
+  citoplasma: {
+    titulo: "Metabolismo en el citosol (glucólisis)",
+    init: function(st, modo, w, h){
+      st.mols = [];
+      for(let i = 0; i < 11; i++){
+        st.mols.push({
+          x: 20 + Math.random() * (w - 40), y: 30 + Math.random() * (h - 50),
+          vx: (Math.random() - 0.5) * 50, vy: (Math.random() - 0.5) * 50,
+          tipo: i < 4 ? "g" : (i < 8 ? "e" : "p")
+        });
+      }
+      st.flash = [];
+    },
+    draw: function(ctx, st, w, h, dt){
+      st.mols.forEach(function(m){
+        m.x += m.vx * dt; m.y += m.vy * dt;
+        if(m.x < 12 || m.x > w - 12) m.vx *= -1;
+        if(m.y < 24 || m.y > h - 12) m.vy *= -1;
+      });
+      for(let i = 0; i < st.mols.length; i++){
+        for(let j = i + 1; j < st.mols.length; j++){
+          const a = st.mols[i], b = st.mols[j];
+          if((a.tipo === "g" && b.tipo === "e") || (a.tipo === "e" && b.tipo === "g")){
+            if(Math.hypot(a.x - b.x, a.y - b.y) < 13){
+              const g = a.tipo === "g" ? a : b;
+              g.tipo = "p";
+              st.flash.push({ x: g.x, y: g.y, life: 1 });
+            }
+          }
+        }
+      }
+      if(!st.mols.some(function(m){ return m.tipo === "g"; })){
+        const p = st.mols.find(function(m){ return m.tipo === "p"; });
+        if(p) p.tipo = "g";
+      }
+      st.mols.forEach(function(m){
+        if(m.tipo === "g"){
+          ctx.fillStyle = SIM_PAL.ambarOsc;
+          ctx.beginPath();
+          for(let i = 0; i < 6; i++){
+            const a = i / 6 * 6.2832;
+            const px = m.x + Math.cos(a) * 7, py = m.y + Math.sin(a) * 7;
+            if(i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath(); ctx.fill();
+        } else if(m.tipo === "e"){
+          ctx.fillStyle = SIM_PAL.salvia;
+          rrectPath(ctx, m.x - 6, m.y - 6, 12, 12, 4); ctx.fill();
+        } else {
+          circ(ctx, m.x - 4, m.y, 3.5, SIM_PAL.terracota);
+          circ(ctx, m.x + 4, m.y, 3.5, SIM_PAL.terracota);
+        }
+      });
+      st.flash.forEach(function(f){
+        f.life -= dt;
+        ctx.globalAlpha = Math.max(0, f.life);
+        txt(ctx, "ATP", f.x, f.y - 16, SIM_PAL.ambarOsc);
+        ctx.globalAlpha = 1;
+      });
+      st.flash = st.flash.filter(function(f){ return f.life > 0; });
+      txt(ctx, "glucosa", 16, 16, SIM_PAL.ambarOsc, "left");
+      txt(ctx, "enzima", 74, 16, SIM_PAL.salviaOsc, "left");
+      txt(ctx, "piruvato", 132, 16, SIM_PAL.terracotaOsc, "left");
+    }
+  },
+
+  /* ---------- CÉLULA PROCARIOTA ---------- */
+  pared: {
+    titulo: "Construcción del peptidoglucano",
+    modos: [
+      { id: "normal", label: "Sin antibiótico" },
+      { id: "antibiotico", label: "Con penicilina" }
+    ],
+    init: function(st){ st.links = []; st.t = 0; st.hinch = 0; },
+    draw: function(ctx, st, w, h, dt, modo){
+      st.t += dt;
+      const cx = w / 2, cy = h / 2, antib = modo === "antibiotico";
+      if(antib) st.hinch = Math.min(15, st.hinch + dt * 3.2); else st.hinch = Math.max(0, st.hinch - dt * 6);
+      const R = 44 + st.hinch, Rw = R + 22;
+      circ(ctx, cx, cy, R, "rgba(217,164,65,.18)");
+      ctx.strokeStyle = SIM_PAL.ambar; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.stroke();
+      ctx.strokeStyle = SIM_PAL.ambarOsc; ctx.lineWidth = 2;
+      ctx.setLineDash(antib ? [7, 9] : []);
+      ctx.beginPath(); ctx.arc(cx, cy, Rw, 0, 6.2832); ctx.stroke();
+      ctx.setLineDash([]);
+      if(!antib){
+        if(st.links.length < 26 && Math.random() < dt * 8) st.links.push(Math.random() * 6.2832);
+      } else if(st.links.length > 7 && Math.random() < dt * 2){
+        st.links.splice(Math.floor(Math.random() * st.links.length), 1);
+      }
+      ctx.strokeStyle = SIM_PAL.salvia; ctx.lineWidth = 2.5;
+      st.links.forEach(function(a){
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
+        ctx.lineTo(cx + Math.cos(a) * Rw, cy + Math.sin(a) * Rw);
+        ctx.stroke();
+      });
+      for(let i = 0; i < 3; i++){
+        const a = st.t * 0.5 + i * 2.1;
+        const ex = cx + Math.cos(a) * (Rw + 9), ey = cy + Math.sin(a) * (Rw + 9);
+        circ(ctx, ex, ey, 6, antib ? SIM_PAL.gris : SIM_PAL.salvia);
+        if(antib) circ(ctx, ex + 7, ey - 5, 4, SIM_PAL.terracota);
+      }
+      if(antib){
+        txt(ctx, "penicilina bloquea las transpeptidasas", cx, 16, SIM_PAL.terracotaOsc);
+        txt(ctx, "la malla queda con huecos: ¡la bacteria se hincha!", cx, h - 8, SIM_PAL.terracotaOsc);
+      } else {
+        txt(ctx, "transpeptidasas (PBP) entrelazando la malla", cx, 16, SIM_PAL.salviaOsc);
+        txt(ctx, "malla de peptidoglucano", cx, h - 8, SIM_PAL.ambarOsc);
+      }
+    }
+  },
+
+  nucleoide: {
+    titulo: "Replicación del ADN circular",
+    modos: [
+      { id: "normal", label: "Sin antibiótico" },
+      { id: "antibiotico", label: "Con quinolona" }
+    ],
+    init: function(st){ st.prog = 0; },
+    draw: function(ctx, st, w, h, dt, modo){
+      const cx = w / 2, cy = h / 2, R = 50, antib = modo === "antibiotico";
+      if(!antib) st.prog = (st.prog + dt * 0.16) % 1;
+      ctx.strokeStyle = SIM_PAL.terracota; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.stroke();
+      const a0 = -Math.PI / 2, span = st.prog * Math.PI * 2;
+      ctx.strokeStyle = SIM_PAL.salvia;
+      ctx.beginPath(); ctx.arc(cx, cy, R - 9, a0, a0 + span); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, R + 9, a0, a0 + span); ctx.stroke();
+      const ga = a0 + span, gx = cx + Math.cos(ga) * R, gy = cy + Math.sin(ga) * R;
+      if(antib){
+        circ(ctx, gx, gy, 8, SIM_PAL.gris);
+        circ(ctx, gx + 11, gy - 9, 5, SIM_PAL.ambarOsc);
+        txt(ctx, "quinolona bloquea la ADN girasa", cx, 16, SIM_PAL.terracotaOsc);
+        ctx.strokeStyle = SIM_PAL.terracotaOsc; ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        for(let i = 0; i <= 40; i++){
+          const aa = i / 40 * 6.2832 * 3, rr = 12 + Math.sin(i * 1.7) * 8;
+          const px = cx + Math.cos(aa) * rr, py = cy + Math.sin(aa) * rr * 0.7;
+          if(i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        txt(ctx, "el ADN se enmaraña y se rompe", cx, h - 8, SIM_PAL.terracotaOsc);
+      } else {
+        circ(ctx, gx, gy, 8, SIM_PAL.salvia);
+        txt(ctx, "ADN girasa desenrollando", cx, 16, SIM_PAL.salviaOsc);
+        txt(ctx, "dos copias nuevas de ADN", cx, h - 8, SIM_PAL.salviaOsc);
+      }
+    }
+  },
+
+  "membrana-b": {
+    titulo: "Membrana bacteriana y polimixinas",
+    modos: [
+      { id: "normal", label: "Sin antibiótico" },
+      { id: "antibiotico", label: "Con polimixina" }
+    ],
+    init: function(st, modo, w, h){
+      st.parts = [];
+      for(let i = 0; i < 22; i++){
+        st.parts.push({ x: 20 + Math.random() * (w - 40), y: 132 + Math.random() * 50, vx: (Math.random() - 0.5) * 24, vy: (Math.random() - 0.5) * 24 });
+      }
+      st.poros = [];
+    },
+    draw: function(ctx, st, w, h, dt, modo){
+      const y1 = 82, y2 = 108, antib = modo === "antibiotico";
+      txt(ctx, "exterior", 14, 20, SIM_PAL.suave, "left");
+      txt(ctx, "citoplasma", 14, h - 8, SIM_PAL.suave, "left");
+      bicapa(ctx, w, y1, y2);
+      if(antib){
+        if(st.poros.length < 4 && Math.random() < dt * 0.8) st.poros.push(60 + Math.random() * (w - 120));
+        st.poros.forEach(function(px){
+          circ(ctx, px, (y1 + y2) / 2, 7, SIM_PAL.terracota);
+          txt(ctx, "Pmx", px, y1 - 12, SIM_PAL.terracotaOsc);
+        });
+        txt(ctx, "¡fuga del contenido!", w - 14, 20, SIM_PAL.terracotaOsc, "right");
+      } else {
+        const chanX = w / 2;
+        ctx.fillStyle = SIM_PAL.salvia;
+        rrectPath(ctx, chanX - 15, y1 - 6, 10, 38, 4); ctx.fill();
+        rrectPath(ctx, chanX + 5, y1 - 6, 10, 38, 4); ctx.fill();
+        txt(ctx, "transporte ordenado", chanX, y1 - 12, SIM_PAL.salviaOsc);
+      }
+      const vivas = [];
+      st.parts.forEach(function(p){
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        if(p.x < 8 || p.x > w - 8) p.vx *= -1;
+        if(p.y > h - 8) p.vy = -Math.abs(p.vy);
+        const enBanda = p.y > y1 - 5 && p.y < y2 + 5;
+        if(enBanda && p.vy < 0){
+          const cercaPor = antib && st.poros.some(function(px){ return Math.abs(p.x - px) < 10; });
+          if(!cercaPor) p.vy = Math.abs(p.vy);
+        }
+        if(p.y > -12) vivas.push(p);
+      });
+      st.parts = vivas;
+      st.parts.forEach(function(p){ circ(ctx, p.x, p.y, 3.5, SIM_PAL.ambarOsc); });
+    }
+  },
+
+  "citoplasma-b": {
+    titulo: "Síntesis de folato (vía del PABA)",
+    modos: [
+      { id: "normal", label: "Sin antibiótico" },
+      { id: "antibiotico", label: "Con sulfonamida" }
+    ],
+    init: function(st){ st.mols = []; st.spawn = 0; },
+    draw: function(ctx, st, w, h, dt, modo){
+      const cy = h / 2 + 10, e1 = w * 0.38, e2 = w * 0.68, bloq = modo === "antibiotico";
+      circ(ctx, e1, cy, 16, bloq ? SIM_PAL.gris : SIM_PAL.salvia);
+      txt(ctx, "DHPS", e1, cy + 4, "#fffdf9");
+      circ(ctx, e2, cy, 16, SIM_PAL.salvia);
+      txt(ctx, "DHFR", e2, cy + 4, "#fffdf9");
+      if(bloq){
+        circ(ctx, e1 - 15, cy - 13, 7, SIM_PAL.terracota);
+        txt(ctx, "sulfonamida", e1, cy - 32, SIM_PAL.terracotaOsc);
+      }
+      st.spawn -= dt;
+      if(st.spawn <= 0){ st.mols.push({ x: 16, j: (Math.random() - 0.5) * 34 }); st.spawn = 0.75; }
+      st.mols.forEach(function(m){ m.x += dt * 46; });
+      st.mols = st.mols.filter(function(m){ return m.x < w - 10; });
+      st.mols.forEach(function(m){
+        let c = SIM_PAL.ambarOsc, yy = cy - 42;
+        if(bloq && m.x > e1 - 18){ m.x = e1 - 18; yy += m.j; }
+        else if(m.x > e2) c = SIM_PAL.salvia;
+        else if(m.x > e1) c = SIM_PAL.terracota;
+        circ(ctx, m.x, yy, 5, c);
+      });
+      txt(ctx, "PABA", 18, cy - 60, SIM_PAL.ambarOsc, "left");
+      txt(ctx, bloq ? "¡vía bloqueada: sin folato!" : "folato (vitamina B9)", w - 14, cy - 60, bloq ? SIM_PAL.terracotaOsc : SIM_PAL.salviaOsc, "right");
+      txt(ctx, "DHPS y DHFR: enzimas de la ruta", w / 2, h - 8, SIM_PAL.suave);
+    }
+  },
+
+  plasmidos: {
+    titulo: "Conjugación: transferencia de resistencia",
+    init: function(st){ st.t = 0; st.n = 0; st.cyc = 0; },
+    draw: function(ctx, st, w, h, dt){
+      st.t += dt;
+      const cy = h / 2, b1x = w * 0.24, b2x = w * 0.76, bw = 76, bh = 44;
+      ctx.strokeStyle = "#a9bd9f"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(b1x + bw / 2, cy); ctx.lineTo(b2x - bw / 2, cy); ctx.stroke();
+      txt(ctx, "puente de pili", (b1x + b2x) / 2, cy - 14, SIM_PAL.salviaOsc);
+      ctx.fillStyle = "rgba(217,164,65,.25)";
+      rrectPath(ctx, b1x - bw / 2, cy - bh / 2, bw, bh, 20); ctx.fill();
+      ctx.strokeStyle = SIM_PAL.ambar; ctx.lineWidth = 2.5;
+      rrectPath(ctx, b1x - bw / 2, cy - bh / 2, bw, bh, 20); ctx.stroke();
+      ctx.fillStyle = "rgba(107,143,113,.2)";
+      rrectPath(ctx, b2x - bw / 2, cy - bh / 2, bw, bh, 20); ctx.fill();
+      ctx.strokeStyle = SIM_PAL.salvia;
+      rrectPath(ctx, b2x - bw / 2, cy - bh / 2, bw, bh, 20); ctx.stroke();
+      const cyc = Math.floor(st.t / 3);
+      if(cyc > st.cyc){ st.cyc = cyc; st.n++; if(st.n > 3) st.n = 0; }
+      const u = (st.t % 3) / 3;
+      if(u < 0.8){
+        const px = b1x + (u / 0.8) * (b2x - b1x);
+        circ(ctx, px, cy, 6, SIM_PAL.terracota);
+        ctx.strokeStyle = SIM_PAL.terracotaOsc; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(px, cy, 3.5, 0, 6.2832); ctx.stroke();
+      }
+      for(let i = 0; i < 3; i++) circ(ctx, b1x - 18 + i * 18, cy + 8, 4, SIM_PAL.terracota);
+      for(let i = 0; i < st.n; i++) circ(ctx, b2x - 18 + i * 18, cy + 8, 4, SIM_PAL.terracota);
+      txt(ctx, "donante (resistente)", b1x, cy + bh / 2 + 16, SIM_PAL.ambarOsc);
+      txt(ctx, "receptora", b2x, cy + bh / 2 + 16, SIM_PAL.salviaOsc);
+      txt(ctx, "plásmido de resistencia viajando", w / 2, 18, SIM_PAL.terracotaOsc);
+    }
+  },
+
+  flagelo: {
+    titulo: "Rotación del flagelo y nado",
+    init: function(st){ st.x = -80; st.ph = 0; },
+    draw: function(ctx, st, w, h, dt){
+      st.ph += dt * 10;
+      st.x += dt * 38;
+      if(st.x > w + 90) st.x = -90;
+      const cy = h / 2;
+      ctx.strokeStyle = "#8d6e63"; ctx.lineWidth = 3;
+      ctx.beginPath();
+      for(let i = 0; i <= 70; i++){
+        const px = st.x - 40 - i;
+        const py = cy + Math.sin(i / 9 - st.ph) * 10 * (i / 70 * 0.5 + 0.5);
+        if(i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.fillStyle = "rgba(217,164,65,.3)";
+      rrectPath(ctx, st.x - 38, cy - 20, 76, 40, 20); ctx.fill();
+      ctx.strokeStyle = SIM_PAL.ambar; ctx.lineWidth = 2.5;
+      rrectPath(ctx, st.x - 38, cy - 20, 76, 40, 20); ctx.stroke();
+      circ(ctx, st.x - 38, cy, 6, SIM_PAL.terracota);
+      txt(ctx, "motor basal", st.x - 38, cy + 36, SIM_PAL.terracotaOsc);
+      txt(ctx, "flagelo rotando", st.x - 100, cy - 26, SIM_PAL.suave);
+      ctx.strokeStyle = SIM_PAL.salvia; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(st.x + 48, cy); ctx.lineTo(st.x + 64, cy);
+      ctx.moveTo(st.x + 64, cy); ctx.lineTo(st.x + 58, cy - 5);
+      ctx.moveTo(st.x + 64, cy); ctx.lineTo(st.x + 58, cy + 5);
+      ctx.stroke();
+    }
+  },
+
+  pili: {
+    titulo: "Adhesión y conjugación",
+    init: function(st){ st.t = 0; },
+    draw: function(ctx, st, w, h, dt){
+      st.t += dt;
+      ctx.fillStyle = SIM_PAL.crema2;
+      ctx.fillRect(0, h - 26, w, 26);
+      txt(ctx, "superficie (tejido)", 14, h - 8, SIM_PAL.suave, "left");
+      const bx = w * 0.3, by = h - 60;
+      ctx.fillStyle = "rgba(217,164,65,.3)";
+      rrectPath(ctx, bx - 36, by - 18, 72, 36, 18); ctx.fill();
+      ctx.strokeStyle = SIM_PAL.ambar; ctx.lineWidth = 2.5;
+      rrectPath(ctx, bx - 36, by - 18, 72, 36, 18); ctx.stroke();
+      ctx.strokeStyle = "#a9bd9f"; ctx.lineWidth = 2.5;
+      for(let i = -2; i <= 2; i++){
+        const fx = bx + i * 14, wig = Math.sin(st.t * 3 + i) * 3;
+        ctx.beginPath(); ctx.moveTo(fx, by + 18); ctx.lineTo(fx + wig, h - 26); ctx.stroke();
+      }
+      txt(ctx, "fimbrias anclando", bx, by - 30, SIM_PAL.salviaOsc);
+      const b2x = w * 0.78, b2y = h / 2 - 22;
+      ctx.fillStyle = "rgba(107,143,113,.2)";
+      rrectPath(ctx, b2x - 30, b2y - 15, 60, 30, 15); ctx.fill();
+      ctx.strokeStyle = SIM_PAL.salvia;
+      rrectPath(ctx, b2x - 30, b2y - 15, 60, 30, 15); ctx.stroke();
+      ctx.strokeStyle = "#a9bd9f"; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(bx + 36, by - 6); ctx.lineTo(b2x - 30, b2y + 4); ctx.stroke();
+      txt(ctx, "pili sexual", (bx + b2x) / 2 + 16, (by + b2y) / 2 - 18, SIM_PAL.salviaOsc);
+      const u = (st.t % 2.6) / 2.6;
+      const px = bx + 36 + u * (b2x - 30 - bx - 36);
+      const py = by - 6 + u * (b2y + 4 - by + 6);
+      circ(ctx, px, py, 5, SIM_PAL.terracota);
+      txt(ctx, "plásmido", px, py - 10, SIM_PAL.terracotaOsc);
+    }
+  },
+
+  capsula: {
+    titulo: "Escudo anti-fagocitosis",
+    init: function(st){ st.enem = []; st.spawn = 0; },
+    draw: function(ctx, st, w, h, dt){
+      const cx = w / 2, cy = h / 2;
+      circ(ctx, cx, cy, 58, "rgba(107,143,113,.18)");
+      ctx.strokeStyle = SIM_PAL.salvia; ctx.lineWidth = 2; ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.arc(cx, cy, 58, 0, 6.2832); ctx.stroke(); ctx.setLineDash([]);
+      circ(ctx, cx, cy, 36, "rgba(217,164,65,.35)");
+      ctx.strokeStyle = SIM_PAL.ambar; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(cx, cy, 36, 0, 6.2832); ctx.stroke();
+      txt(ctx, "cápsula", cx, cy - 66, SIM_PAL.salviaOsc);
+      txt(ctx, "bacteria", cx, cy + 4, SIM_PAL.ambarOsc);
+      st.spawn -= dt;
+      if(st.spawn <= 0){
+        const izq = Math.random() < 0.5;
+        st.enem.push({ x: izq ? -16 : w + 16, y: 30 + Math.random() * (h - 60), vx: izq ? 42 : -42, tipo: Math.random() < 0.5 ? "fago" : "Ab", reb: 0 });
+        st.spawn = 1.3;
+      }
+      const quedan = [];
+      st.enem.forEach(function(e){
+        e.x += e.vx * dt;
+        if(Math.hypot(e.x - cx, e.y - cy) < 66){ e.vx *= -1.4; e.x += e.vx * dt * 4; e.reb = 0.5; }
+        if(e.reb > 0) e.reb -= dt;
+        if(e.x > -34 && e.x < w + 34) quedan.push(e);
+      });
+      st.enem = quedan;
+      st.enem.forEach(function(e){
+        if(e.tipo === "fago"){
+          circ(ctx, e.x, e.y, 11, SIM_PAL.terracota);
+          circ(ctx, e.x - 4, e.y - 3, 3, SIM_PAL.crema);
+          txt(ctx, "fagocito", e.x, e.y - 17, SIM_PAL.terracotaOsc);
+        } else {
+          ctx.strokeStyle = SIM_PAL.ambarOsc; ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(e.x, e.y + 8); ctx.lineTo(e.x, e.y);
+          ctx.moveTo(e.x, e.y); ctx.lineTo(e.x - 6, e.y - 8);
+          ctx.moveTo(e.x, e.y); ctx.lineTo(e.x + 6, e.y - 8);
+          ctx.stroke();
+          txt(ctx, "anticuerpo", e.x, e.y - 14, SIM_PAL.ambarOsc);
+        }
+        if(e.reb > 0) txt(ctx, "¡rebota!", e.x, e.y + 24, SIM_PAL.salviaOsc);
+      });
+    }
+  },
+
+  /* ---------- CÉLULA VEGETAL ---------- */
+  cloroplastos: {
+    titulo: "Fotosíntesis",
+    init: function(st){ st.fot = []; st.agua = []; st.sal = []; },
+    draw: function(ctx, st, w, h, dt){
+      const cx = w / 2, cy = h / 2 + 8;
+      circ(ctx, 34, 26, 14, SIM_PAL.ambar);
+      ctx.strokeStyle = SIM_PAL.ambar; ctx.lineWidth = 2;
+      for(let i = 0; i < 8; i++){
+        const a = i / 8 * 6.2832;
+        ctx.beginPath();
+        ctx.moveTo(34 + Math.cos(a) * 18, 26 + Math.sin(a) * 18);
+        ctx.lineTo(34 + Math.cos(a) * 25, 26 + Math.sin(a) * 25);
+        ctx.stroke();
+      }
+      txt(ctx, "luz", 34, 58, SIM_PAL.ambarOsc);
+      ctx.fillStyle = "rgba(143,174,127,.3)";
+      ctx.beginPath(); ctx.ellipse(cx, cy, 95, 56, 0, 0, 6.2832); ctx.fill();
+      ctx.strokeStyle = "#8fae7f"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(cx, cy, 95, 56, 0, 0, 6.2832); ctx.stroke();
+      ctx.fillStyle = SIM_PAL.salvia;
+      for(let g = -1; g <= 1; g++){
+        for(let i = 0; i < 4; i++){
+          rrectPath(ctx, cx + g * 46 - 16, cy - 18 + i * 10, 32, 6, 3); ctx.fill();
+        }
+      }
+      txt(ctx, "tilacoides (granas)", cx, cy + 44, SIM_PAL.salviaOsc);
+      if(Math.random() < dt * 5) st.fot.push({ x: 46, y: 36 });
+      st.fot.forEach(function(f){ f.x += dt * 72; f.y += dt * 32; });
+      st.fot = st.fot.filter(function(f){ return f.x < cx - 72; });
+      st.fot.forEach(function(f){ circ(ctx, f.x, f.y, 3, SIM_PAL.ambar); });
+      if(Math.random() < dt * 2.5) st.agua.push({ x: 10, y: h - 36 });
+      const quedan = [];
+      st.agua.forEach(function(a){
+        a.x += dt * 50;
+        if(a.x > cx - 84){
+          st.sal.push({ x: cx + 70, y: cy - 12 + Math.random() * 24, tipo: Math.random() < 0.5 ? "O2" : "glu", life: 1 });
+        } else quedan.push(a);
+      });
+      st.agua = quedan;
+      st.agua.forEach(function(a){ circ(ctx, a.x, a.y, 4, SIM_PAL.agua); txt(ctx, "H₂O", a.x, a.y - 8, SIM_PAL.agua); });
+      st.sal.forEach(function(s){ s.x += dt * 44; s.life -= dt * 0.3; });
+      st.sal = st.sal.filter(function(s){ return s.life > 0 && s.x < w - 8; });
+      st.sal.forEach(function(s){
+        ctx.globalAlpha = Math.max(0, s.life);
+        if(s.tipo === "O2"){ circ(ctx, s.x, s.y, 3.5, SIM_PAL.agua); txt(ctx, "O₂", s.x, s.y - 8, SIM_PAL.agua); }
+        else {
+          ctx.fillStyle = SIM_PAL.ambarOsc;
+          ctx.beginPath();
+          for(let i = 0; i < 6; i++){
+            const a = i / 6 * 6.2832;
+            const px = s.x + Math.cos(a) * 6, py = s.y + Math.sin(a) * 6;
+            if(i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath(); ctx.fill();
+          txt(ctx, "glucosa", s.x, s.y - 10, SIM_PAL.ambarOsc);
+        }
+        ctx.globalAlpha = 1;
+      });
+      txt(ctx, "6 CO₂ + 6 H₂O + luz → C₆H₁₂O₆ + 6 O₂", w / 2, 16, SIM_PAL.suave);
+    }
+  },
+
+  vacuola: {
+    titulo: "Presión de turgor",
+    init: function(st){ st.r = 34; st.dir = 1; st.agua = []; },
+    draw: function(ctx, st, w, h, dt){
+      const cx = w / 2, cy = h / 2;
+      ctx.strokeStyle = SIM_PAL.salvia; ctx.lineWidth = 5;
+      rrectPath(ctx, cx - 108, cy - 82, 216, 164, 14); ctx.stroke();
+      txt(ctx, "pared celular", cx, cy - 90, SIM_PAL.salviaOsc);
+      st.r += st.dir * dt * 10;
+      if(st.r > 66) st.dir = -0.35;
+      if(st.r < 50) st.dir = 1;
+      circ(ctx, cx, cy, st.r, "rgba(123,163,181,.35)");
+      ctx.strokeStyle = SIM_PAL.agua; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx, cy, st.r, 0, 6.2832); ctx.stroke();
+      txt(ctx, "vacuola (tonoplasto)", cx, cy + 4, SIM_PAL.agua);
+      if(Math.random() < dt * 4) st.agua.push({ x: cx - 132 + Math.random() * 264, y: cy + 98 });
+      const quedan = [];
+      st.agua.forEach(function(a){
+        const dx = cx - a.x, dy = cy - a.y, d = Math.hypot(dx, dy);
+        if(d > st.r + 4){ a.x += dx / d * 42 * dt; a.y += dy / d * 42 * dt; quedan.push(a); }
+      });
+      st.agua = quedan;
+      st.agua.forEach(function(a){ circ(ctx, a.x, a.y, 3, SIM_PAL.agua); });
+      txt(ctx, "H₂O entra por ósmosis", cx, cy + 100, SIM_PAL.agua);
+      if(st.r > 60){
+        ctx.strokeStyle = SIM_PAL.terracota; ctx.lineWidth = 2.5;
+        for(let i = 0; i < 8; i++){
+          const a = i / 8 * 6.2832 + 0.4;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a) * (st.r + 6), cy + Math.sin(a) * (st.r + 6));
+          ctx.lineTo(cx + Math.cos(a) * (st.r + 22), cy + Math.sin(a) * (st.r + 22));
+          ctx.stroke();
+        }
+        txt(ctx, "turgor →", cx + 128, cy - 62, SIM_PAL.terracotaOsc);
+      }
+    }
+  },
+
+  plasmodesmos: {
+    titulo: "Comunicación entre células",
+    init: function(st){ st.mols = []; st.spawn = 0; },
+    draw: function(ctx, st, w, h, dt){
+      const cy = h / 2, mx = w / 2;
+      ctx.fillStyle = "rgba(107,143,113,.1)";
+      ctx.fillRect(10, 28, mx - 26, h - 56);
+      ctx.fillRect(mx + 16, 28, w - mx - 26, h - 56);
+      ctx.fillStyle = "#a2603f";
+      ctx.fillRect(mx - 12, 28, 24, cy - 16 - 28);
+      ctx.fillRect(mx - 12, cy + 16, 24, h - 28 - cy - 16);
+      ctx.strokeStyle = SIM_PAL.ambar; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(mx - 62, cy - 5); ctx.lineTo(mx + 62, cy - 5); ctx.stroke();
+      txt(ctx, "plasmodesmo (desmotúbulo)", mx, cy - 24, SIM_PAL.terracotaOsc);
+      txt(ctx, "célula A", 18, 46, SIM_PAL.salviaOsc, "left");
+      txt(ctx, "célula B", w - 18, 46, SIM_PAL.salviaOsc, "right");
+      st.spawn -= dt;
+      if(st.spawn <= 0){ st.mols.push({ x: 30, y: cy - 5 + (Math.random() - 0.5) * 8, vx: 42 + Math.random() * 20 }); st.spawn = 0.6; }
+      st.mols.forEach(function(m){ m.x += m.vx * dt; });
+      st.mols = st.mols.filter(function(m){ return m.x < w - 24; });
+      st.mols.forEach(function(m){ circ(ctx, m.x, m.y, 3.5, SIM_PAL.ambarOsc); });
+      txt(ctx, "moléculas y señales pasan de célula a célula", w / 2, h - 10, SIM_PAL.suave);
+    }
+  },
+
+  "pared-v": {
+    titulo: "Microfibrillas de celulosa",
+    init: function(st){ st.n = 0; st.t = 0; },
+    draw: function(ctx, st, w, h, dt){
+      st.t += dt;
+      if(st.t > 0.22 && st.n < 26){ st.n++; st.t = 0; }
+      if(st.n >= 26 && st.t > 2.5){ st.n = 0; st.t = 0; }
+      const cx = w / 2, cy = h / 2;
+      ctx.fillStyle = "rgba(107,143,113,.12)";
+      rrectPath(ctx, cx - 92, cy - 62, 184, 124, 12); ctx.fill();
+      ctx.lineWidth = 2;
+      for(let i = 0; i < st.n; i++){
+        const horiz = i % 2 === 0;
+        ctx.strokeStyle = horiz ? SIM_PAL.salvia : SIM_PAL.salviaOsc;
+        const off = -56 + Math.floor(i / 2) * 9;
+        ctx.beginPath();
+        if(horiz){ ctx.moveTo(cx - 98, cy + off); ctx.lineTo(cx + 98, cy + off + Math.sin(i) * 3); }
+        else { ctx.moveTo(cx + off * 1.55, cy - 68); ctx.lineTo(cx + off * 1.55 + Math.sin(i) * 3, cy + 68); }
+        ctx.stroke();
+      }
+      txt(ctx, "microfibrillas de celulosa entrelazándose", cx, cy - 76, SIM_PAL.salviaOsc);
+      txt(ctx, "la célula mantiene su forma rígida", cx, cy + 86, SIM_PAL.suave);
+    }
+  }
+};
+
+/* Reutilización de simulaciones equivalentes en la célula vegetal */
+SIMS["nucleo-v"] = SIMS.nucleo;
+SIMS["mitocondria-v"] = SIMS.mitocondria;
+SIMS["rer-v"] = SIMS.rer;
+SIMS["golgi-v"] = SIMS.golgi;
+SIMS["membrana-v"] = SIMS.membrana;
+SIMS["citoplasma-v"] = SIMS.citoplasma;
+/* Ribosomas 70S: misma animación de traducción + modo antibiótico */
+SIMS.ribosomas70 = {
+  titulo: "Traducción en el ribosoma 70S",
+  modos: [
+    { id: "normal", label: "Sin antibiótico" },
+    { id: "antibiotico", label: "Con macrólido" }
+  ],
+  init: SIMS.ribosomas.init,
+  draw: SIMS.ribosomas.draw
+};
+
+/* ---------- Motor de simulación ---------- */
+function simBloqueHTML(clave){
+  const s = SIMS[clave];
+  if(!s) return "";
+  let html = '<div class="sim-bloque"><h4>🎬 Simulación: ' + s.titulo + '</h4>';
+  if(s.modos){
+    html += '<div class="sim-modos">';
+    s.modos.forEach(function(m, i){
+      html += '<button type="button" class="sim-btn' + (i === 0 ? " active" : "") + '" data-modo="' + m.id + '">' + m.label + '</button>';
+    });
+    html += '</div>';
+  }
+  html += '<canvas class="sim-canvas"></canvas></div>';
+  return html;
+}
+
+function iniciarSimulacion(panel, clave){
+  if(panel._simRaf){ cancelAnimationFrame(panel._simRaf); panel._simRaf = null; }
+  const s = SIMS[clave];
+  if(!s) return;
+  const canvas = panel.querySelector(".sim-canvas");
+  if(!canvas) return;
+  const ctx = canvas.getContext("2d");
+  function lanzar(modo){
+    if(panel._simRaf) cancelAnimationFrame(panel._simRaf);
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.clientWidth || 320, h = 200;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const st = {};
+    s.init(st, modo, w, h);
+    let last = performance.now();
+    function frame(now){
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      ctx.clearRect(0, 0, w, h);
+      s.draw(ctx, st, w, h, dt, modo);
+      panel._simRaf = requestAnimationFrame(frame);
+    }
+    panel._simRaf = requestAnimationFrame(frame);
+  }
+  lanzar(s.modos ? s.modos[0].id : null);
+  if(s.modos){
+    panel.querySelectorAll(".sim-btn").forEach(function(b){
+      b.addEventListener("click", function(){
+        panel.querySelectorAll(".sim-btn").forEach(function(x){ x.classList.remove("active"); });
+        b.classList.add("active");
+        lanzar(b.dataset.modo);
+      });
+    });
+  }
+}
+
+/* ============================================================
+   MOTOR GENÉRICO DE EXPLORADORES DE CÉLULA
+============================================================ */
+function escapeHTML(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function panelHTML(d, clave){
+  let html = '<div class="aparecer">';
+  html += '<h3>' + d.nombre + '</h3>';
+  html += '<div class="sub">Organelo / estructura celular</div>';
+  html += '<div class="bloque"><h4>¿Qué es?</h4><p>' + d.queEs + '</p></div>';
+  html += '<div class="bloque"><h4>Función</h4><p>' + d.funcion + '</p></div>';
+  html += '<div class="bloque"><h4>¿Cómo lo hace?</h4><p>' + d.como + '</p></div>';
+  html += simBloqueHTML(clave);
+  if (d.farmacia){
+    html += '<div class="bloque farm"><h4>💊 Relevancia en Bioquímica y Farmacia</h4><p>' + d.farmacia + '</p></div>';
+  }
+  if (d.medicamento){
+    html += '<div class="bloque med"><h4>💊 Acción de medicamentos aquí</h4><ul>';
+    d.medicamento.forEach(function(m){ html += '<li>' + m + '</li>'; });
+    html += '</ul></div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function initExplorador(datos, panelId, leyendaId){
+  const panel = document.getElementById(panelId);
+  const leyenda = document.getElementById(leyendaId);
+  const claves = Object.keys(datos);
+
+  // Construir leyenda clicable
+  claves.forEach(function(clave){
+    const d = datos[clave];
+    const b = document.createElement("button");
+    b.type = "button";
+    b.dataset.organelo = clave;
+    b.innerHTML = '<span class="punto" style="background:' + d.color + '"></span>' + escapeHTML(d.nombre);
+    b.addEventListener("click", function(){ seleccionar(clave); });
+    leyenda.appendChild(b);
+  });
+
+  function marcarActivos(clave){
+    document.querySelectorAll('[data-organelo]').forEach(function(el){
+      el.classList.toggle("active", el.dataset.organelo === clave &&
+        (el.closest("section") === panel.closest("section") || el.closest(".leyenda") === leyenda));
+    });
+  }
+
+  function seleccionar(clave){
+    const d = datos[clave];
+    if (!d) return;
+    panel.innerHTML = panelHTML(d, clave);
+    marcarActivos(clave);
+    iniciarSimulacion(panel, clave);
+  }
+
+  // Clic y teclado en el SVG
+  const seccion = panel.closest("section");
+  seccion.querySelectorAll("svg [data-organelo]").forEach(function(el){
+    el.addEventListener("click", function(){ seleccionar(el.dataset.organelo); });
+    el.addEventListener("keydown", function(ev){
+      if (ev.key === "Enter" || ev.key === " "){
+        ev.preventDefault();
+        seleccionar(el.dataset.organelo);
+      }
+    });
+  });
+}
+
+initExplorador(ANIMAL, "panelAnimal", "leyendaAnimal");
+initExplorador(BACTERIA, "panelBacteria", "leyendaBacteria");
+initExplorador(VEGETAL, "panelVegetal", "leyendaVegetal");
+</script>
+</body>
+</html>
